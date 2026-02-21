@@ -1,0 +1,2649 @@
+\documentclass[a4paper,11pt]{article}
+
+\newif\ifprintmode
+\ifdefined\printmodeflag
+    \printmodetrue
+\else
+    \printmodefalse
+\fi
+
+\newcommand{\examyear}[1]{\def\currentexamyear{#1}\markboth{#1}{#1}}
+\def\currentexamyear{}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{greek}
+\setotherlanguage{english}
+
+\setmainfont[
+    Path = fonts/atkinson-hyperlegible/fonts/ttf/,
+    Extension = .ttf,
+    UprightFont = *-Regular,
+    BoldFont = *-Bold,
+    ItalicFont = *-Italic,
+    BoldItalicFont = *-BoldItalic
+]{AtkinsonHyperlegible}
+\setsansfont[
+    Path = fonts/atkinson-hyperlegible/fonts/ttf/,
+    Extension = .ttf,
+    UprightFont = *-Regular,
+    BoldFont = *-Bold,
+    ItalicFont = *-Italic,
+    BoldItalicFont = *-BoldItalic
+]{AtkinsonHyperlegible}
+\setmonofont{DejaVu Sans Mono}
+\newfontfamily\greekfont[Scale=MatchLowercase]{DejaVu Serif}
+\newfontfamily\greekfontsf[Scale=MatchLowercase]{DejaVu Sans}
+
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[top=1.5cm, bottom=1.25cm, left=1cm, right=1cm, headheight=14pt]{geometry}
+
+\usepackage{hyperref}
+\usepackage{pdfpages}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\graphicspath{{../images/}{../June_2020/}{../Sept_2020/}{../Binder1-2/}{../Palia_Themata/}{../Sept_2024/}{../Feb_2025/}}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning,calc,backgrounds,automata,matrix,arrows.meta,babel,patterns}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{enumitem}
+
+\ifprintmode
+    \definecolor{answerbox}{gray}{1.0}
+    \definecolor{questionbg}{gray}{1.0}
+    \definecolor{partbg}{gray}{1.0}
+    \definecolor{answerframe}{gray}{0.1}
+    \definecolor{questionframe}{gray}{0.0}
+    \definecolor{linkcolor}{gray}{0.0}
+    \definecolor{headercolor}{gray}{0.1}
+    \definecolor{codelistingbg}{gray}{1.0}
+
+    \definecolor{red}{gray}{0.15}
+    \definecolor{blue}{gray}{0.30}
+    \definecolor{green}{gray}{0.65}
+    \definecolor{cyan}{gray}{0.85}
+    \definecolor{orange}{gray}{0.50}
+    \definecolor{purple}{gray}{0.05}
+    \definecolor{teal}{gray}{0.40}
+    \definecolor{brown}{gray}{0.25}
+    \definecolor{olive}{gray}{0.45}
+    \definecolor{magenta}{gray}{0.20}
+    \definecolor{yellow}{gray}{0.90}
+
+    \tikzset{
+        fillcyan/.style={pattern=north east lines, pattern color=black!25},
+        fillorange/.style={pattern=dots, pattern color=black!35},
+        fillpurple/.style={pattern=crosshatch, pattern color=black!20},
+        fillgreen/.style={pattern=grid, pattern color=black!20},
+        fillred/.style={pattern=vertical lines, pattern color=black!30},
+        fillgray/.style={fill=gray!10},
+        fillblue/.style={pattern=fivepointed stars, pattern color=black!25},
+        fillwhite/.style={fill=white}
+    }
+
+    \tikzset{
+        every state/.append style={fill=gray!10, draw=black, thick},
+        accepting/.append style={fill=gray!30, draw=black, very thick}
+    }
+\else
+    \definecolor{answerbox}{RGB}{230,245,230}
+    \definecolor{questionbg}{RGB}{240,248,255}
+    \definecolor{partbg}{RGB}{255,250,240}
+    \definecolor{answerframe}{RGB}{60,130,60}
+    \definecolor{questionframe}{RGB}{50,80,140}
+    \definecolor{linkcolor}{RGB}{0,0,180}
+    \definecolor{headercolor}{RGB}{80,80,80}
+    \definecolor{codelistingbg}{RGB}{245,245,245}
+
+    \tikzset{
+        fillcyan/.style={fill=cyan!40},
+        fillorange/.style={fill=orange!50},
+        fillpurple/.style={fill=purple!40},
+        fillgreen/.style={fill=green!50},
+        fillred/.style={fill=red!20},
+        fillgray/.style={fill=gray!15},
+        fillblue/.style={fill=blue!5},
+        fillwhite/.style={fill=white}
+    }
+\fi
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{codelistingbg},
+    numbers=none,
+    showstringspaces=false
+}
+
+\newtcolorbox{answer}{
+    colback=answerbox,
+    colframe=answerframe,
+    title=Λύση,
+    fonttitle=\bfseries,
+    boxrule=0.8pt,
+    breakable,
+    arc=2pt,
+    left=6pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt
+}
+
+\newtcolorbox{question}[1][]{
+    colback=questionbg,
+    colframe=questionframe,
+    fonttitle=\bfseries,
+    title=#1,
+    boxrule=0.5pt,
+    breakable
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=linkcolor,
+    bookmarks=true,
+    bookmarksopen=true,
+    pdfauthor={OS Solutions},
+    pdftitle={Λειτουργικά Συστήματα - Garidomakaronada\_OS}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textcolor{headercolor}{\small\bfseries\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\thispagestyle{empty}
+\begin{center}
+\vspace*{3cm}
+{\Huge \textbf{Λειτουργικά Συστήματα}}\\[1em]
+{\Large Garidomakaronada\_OS - Πλήρης Συλλογή Θεμάτων με Λύσεις}\\[1em]
+{\normalsize Με αναφορές στα επιμέρους PDF διαλέξεων}\\[3em]
+\end{center}
+
+\vfill
+
+\begin{center}
+{\small Επιμέλεια: VM}\\[1em]
+{\small Credits στα παιδιά που βγάλανε τις φωτογραφίες, στα παιδιά που βοήθησαν με τις λύσεις και στον Αστακομακαροναδα που ξεκίνησε την ιδέα.}\\[1em]
+{\footnotesize \textbf{Disclaimer:} Οι παρούσες λύσεις και εκφωνήσεις ενδέχεται να περιέχουν λάθη. Κάντε comment στο github μου για τα λάθη.}
+\end{center}
+
+\newpage
+
+\tableofcontents
+\newpage
+
+%% ╔═══════════════════════════════════════════════════════════════════╗
+%% ║                    ΜΕΡΟΣ Α: ΘΕΜΑΤΑ ΑΝΑ ΚΑΤΗΓΟΡΙΑ                  ║
+%% ╚═══════════════════════════════════════════════════════════════════╝
+
+\part{Θέματα ανά Κατηγορία}
+
+\section{Σελιδοποίηση και Διευθύνσεις}
+%% ═══════════════════════════════════════════════════════════════════
+
+\begin{question}[Ερώτηση 1.1 - Page Size και Offset]
+Αν το μέγεθος σελίδας (page size) είναι 1KB που είναι οι αριθμοί σελίδων (page numbers) και η μετατόπιση εντός της σελίδας (offset) για τις παρακάτω διευθύνσεις που δίνονται στο δεκαδικό σύστημα:
+
+\textbf{a. 3085} \quad\quad \textbf{b. 42095}
+
+Δώστε την απάντηση με τη μορφή: a.[xx, xx], b.[xx, xx]
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 6 - Memory, σελ. 28-31 (Lecture6\_Memory.pdf)}
+
+\textbf{a.} $3085 \div 1024 = 3$ (ακέραιο), $3085 \mod 1024 = 13$ → \textbf{[3, 13]}
+
+\textbf{b.} $42095 \div 1024 = 41$ (ακέραιο), $42095 \mod 1024 = 111$ → \textbf{[41, 111]}
+\end{answer}
+
+\begin{question}[Ερώτηση 1.2 - Page Number και Offset]
+Αν το μέγεθος σελίδας (page size) είναι 2KB, η λογική διεύθυνση 4110 στο δεκαδικό σύστημα έχει:
+\begin{enumerate}
+    \item αριθμό σελίδας (page number): ?
+    \item μετατόπιση εντός της σελίδας: ?
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 6 - Memory, σελ. 28-31 (Lecture6\_Memory.pdf)}
+
+\begin{enumerate}
+    \item $4110 \div 2048 = \textbf{2}$ (ακέραιο μέρος)
+    \item $4110 \mod 2048 = \textbf{14}$
+\end{enumerate}
+\end{answer}
+
+%% ═══════════════════════════════════════════════════════════════════
+\section{Χρονοδρομολόγηση Διεργασιών}
+%% ═══════════════════════════════════════════════════════════════════
+
+\begin{question}[Ερώτηση 2.1 - Επιλογή Αλγορίθμου]
+Ένα υπολογιστικό κέντρο λαμβάνει μια λίστα διεργασιών που εκκρεμούν και πρέπει να εκτελεστούν.
+
+Έστω 5 διεργασίες $T_1 - T_5$ με εκτιμώμενο χρόνο περάτωσης 17, 7, 1, 4 και 12 min αντίστοιχα. Κάθε μια από αυτές έχει συγκεκριμένη προτεραιότητα $(P_i)$: 3, 1, 4, 5 και 2 αντίστοιχα (μικρότερη τιμή = υψηλότερη προτεραιότητα).
+
+Επιλέξτε τον αλγόριθμο που θα οδηγήσει στην περάτωση όλων των διεργασιών με τον μικρότερο μέσο χρόνο αναμονής:
+\begin{itemize}
+    \item a. Χρονοδρομολόγηση προτεραιοτήτων
+    \item b. Συντομότερη διεργασία πρώτη
+    \item c. Εξυπηρέτηση σε περιγραφή, με σταθερό κβάντο χρόνου (2 min)
+\end{itemize}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 8 - Process Scheduling, σελ. 16-17 (Lecture8\_Proc\_Sch.pdf)}
+
+\textbf{b. Συντομότερη διεργασία πρώτη (SJF)}
+
+Ο SJF ελαχιστοποιεί τον μέσο χρόνο αναμονής.
+\end{answer}
+
+\begin{question}[Ερώτηση 2.2 - Process Scheduling με Προτεραιότητες]
+Πέντε διαδικασίες Process A έως E, φτάνουν σε ένα κέντρο υπολογιστών σχεδόν την ίδια χρονική στιγμή:
+
+\begin{center}
+\begin{tabular}{c|c|c}
+\toprule
+\textbf{Διεργασία} & \textbf{Χρόνος} & \textbf{Προτεραιότητα} \\
+\midrule
+A & 6 & 3 \\
+B & 10 & 5 \\
+C & 2 & 2 \\
+D & 4 & 1 \\
+E & 8 & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Να καθορίσετε τον χρόνο διεκπεραίωσης για τον αλγόριθμο: Προτεραιότητες.
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 8 - Process Scheduling, σελ. 16-17 (Lecture8\_Proc\_Sch.pdf)}
+
+Σειρά εκτέλεσης: D → C → A → E → B
+
+\begin{center}
+\begin{tabular}{c|c}
+\toprule
+\textbf{Διεργασία} & \textbf{Χρόνος διεκπεραίωσης} \\
+\midrule
+D & 4 \\
+C & 6 \\
+A & 12 \\
+E & 20 \\
+B & 30 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{answer}
+
+\begin{question}[Ερώτηση 2.3 - Εγγυημένη Εκτέλεση]
+Ποιοι αλγόριθμοι χρονοπρογραμματισμού από τους παρακάτω μπορούν να εγγυηθούν ότι η εργασία που κατατέθηκε προς εκτέλεση, θα εκτελεστεί σίγουρα;
+\begin{itemize}
+    \item a. Νεότερη πρώτα
+    \item b. Round-robin
+    \item c. Ποιο σύντομη πρώτα
+    \item d. Ουρά προτεραιότητας
+\end{itemize}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 8 - Process Scheduling, σελ. 16-17 (Lecture8\_Proc\_Sch.pdf)}
+
+\textbf{b. Round-robin}
+
+Οι αλγόριθμοι SJF, Νεότερη πρώτα και Ουρά Προτεραιότητας μπορούν να οδηγήσουν σε starvation (εκτός αν χρησιμοποιείται aging). Ο Round-robin είναι ο βασικός αλγόριθμος που εγγυάται εκτέλεση.
+\end{answer}
+
+%% ═══════════════════════════════════════════════════════════════════
+\section{Εντολές Linux/Bash}
+%% ═══════════════════════════════════════════════════════════════════
+
+\begin{question}[Ερώτηση 3.1 - Βασικές Εντολές]
+\begin{itemize}
+    \item Ποια εντολή χρησιμοποιείται για την μετονομασία ενός αρχείου;
+    \item Πώς εμφανίζετε όλες τις λεπτομέρειες για τα αρχεία στον υπάρχον φάκελο;
+    \item Πώς βλέπουμε λίστα από όλες τις διεργασίες που έχουμε ξεκινήσει;
+    \item Ποια εντολή εμφανίζει τον κατάλογο στον οποίο βρισκόμαστε;
+\end{itemize}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Όπως έγινε στο εργαστήριο}
+
+\begin{itemize}
+    \item \texttt{mv}
+    \item \texttt{ls -l}
+    \item \texttt{jobs}
+    \item \texttt{pwd}
+\end{itemize}
+\end{answer}
+
+\begin{question}[Ερώτηση 3.2 - Fish Function]
+Δημιουργήστε μία συνάρτηση σε Fish η οποία μετακινεί το πιο πρόσφατο αρχείο από τον φάκελο \textasciitilde/Downloads στον τρέχοντα φάκελο.
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Όπως έγινε στο εργαστήριο}
+
+\begin{lstlisting}[language=bash]
+function mv-last
+    mv ~/Downloads/(ls -t ~/Downloads/ | head -1) .
+end
+\end{lstlisting}
+\end{answer}
+
+\begin{question}[Ερώτηση 3.3 - Αντιστοίχιση Συναρτήσεων]
+Αντιστοιχίστε τις συναρτήσεις με την αντίστοιχη περιγραφή:
+
+\begin{lstlisting}[language=bash]
+function fun1
+    du -a $argv | sort -n -r | head -n 5
+end
+
+function fun2
+    ls -alh $argv | grep '96B'
+end
+
+function fun3
+    for x in (seq 0 9)
+        mkdir $argv'_'$x
+    end
+end
+
+function fun4
+    grep '^p.ar$' $argv
+end
+
+function fun5
+    mkdir $argv && cd $argv
+end
+\end{lstlisting}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Όπως έγινε στο εργαστήριο}
+
+\begin{itemize}
+    \item \textbf{fun1:} Ταξινομεί τα αρχεία κατά μέγεθος και εμφανίζει τα 5 μεγαλύτερα
+    \item \textbf{fun2:} Εντοπίζει την συμβολοσειρά 96B στα στοιχεία αρχείων
+    \item \textbf{fun3:} Δημιουργεί καταλόγους με κατάληξη \_0 έως \_9
+    \item \textbf{fun4:} Βρίσκει γραμμές που ξεκινούν με p, έχουν οποιοδήποτε χαρακτήρα, και τελειώνουν σε ar
+    \item \textbf{fun5:} Δημιουργεί φάκελο και μεταβαίνει σε αυτόν
+\end{itemize}
+\end{answer}
+
+%% ═══════════════════════════════════════════════════════════════════
+\section{Αδιέξοδο (Deadlock)}
+%% ═══════════════════════════════════════════════════════════════════
+
+\begin{question}[Ερώτηση 4.1 - Ποσοστό Αδιεξόδου]
+Δύο διεργασίες, A και B, χρειάζονται τρεις εγγραφές (1, 2, 3) σε μια βάση δεδομένων. Εάν η A τις ζητήσει με την σειρά 1, 2, 3 και η B με την ίδια σειρά, το αδιέξοδο είναι αδύνατο. Ωστόσο, αν η B ζητήσει με σειρά 3, 2, 1, τότε το αδιέξοδο είναι δυνατόν.
+
+Με τρεις πόρους, υπάρχουν 3! = 6 δυνατοί συνδυασμοί. Ποιο ποσοστό των συνδυασμών είναι εγγυημένο να μην οδηγήσει σε αδιέξοδο;
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 5 - Mutex/Deadlock, σελ. 35-60 (Lecture5\_Mutex.pdf)}
+
+\textbf{33.3\%}
+
+Για να είναι \textbf{εγγυημένα} χωρίς αδιέξοδο, οι δύο διεργασίες πρέπει να μην μπορούν να δημιουργήσουν κυκλική αναμονή. Η διεργασία A ζητάει σταθερά 1-2-3.
+
+Εξετάζουμε τις πιθανές σειρές της B:
+\begin{itemize}
+    \item \textbf{1-2-3} (Ίδια σειρά): Ασφαλές.
+    \item \textbf{1-3-2}: Ασφαλές. Και οι δύο ανταγωνίζονται για τον \textbf{πόρο 1} στην αρχή. Όποια τον πάρει πρώτη (π.χ. η A), μπλοκάρει την άλλη (Β) πριν αυτή δεσμεύσει οτιδήποτε. Η A ολοκληρώνει, ελευθερώνει τους πόρους, και μετά τρέχει η B. Αυτό λέγεται \textbf{serialization} και αποτρέπει το αδιέξοδο.
+    \item Οι υπόλοιπες 4 σειρές μπορούν να οδηγήσουν σε αδιέξοδο.
+\end{itemize}
+
+\textbf{Παράδειγμα Αδιεξόδου με τη σειρά 2-3-1:}
+\begin{enumerate}
+    \item Η A παίρνει τον πόρο 1.
+    \item Η B παίρνει τον πόρο 2.
+    \item Η A ζητάει τον πόρο 2 $\rightarrow$ Μπλοκάρει (τον έχει η B).
+    \item Η B παίρνει τον πόρο 3 (είναι ελεύθερος).
+    \item Η B ζητάει τον πόρο 1 $\rightarrow$ Μπλοκάρει (τον έχει η A).
+\end{enumerate}
+Αποτέλεσμα: Κυκλική αναμονή (A περιμένει B, B περιμένει A). Άρα και η 2-3-1 δεν είναι ασφαλής.
+
+Άρα 2 από τις 6 είναι ασφαλείς.
+Ποσοστό = 2/6 = \textbf{33.3\%}.
+\end{answer}
+
+\begin{question}[Ερώτηση 4.2 - Banker's Algorithm]
+Ένα σύστημα έχει τέσσερις διεργασίες και πέντε διαθέσιμους πόρους:
+
+\begin{center}
+\begin{tabular}{c|ccccc|ccccc|ccccc}
+\toprule
+& \multicolumn{5}{c|}{\textbf{Δεσμευμένοι}} & \multicolumn{5}{c|}{\textbf{Μέγιστοι}} & \multicolumn{5}{c}{\textbf{Διαθέσιμοι}} \\
+\midrule
+A & 1&0&2&1&1 & 1&1&2&1&3 & 0&0&x&1&1 \\
+B & 2&0&1&1&0 & 2&2&2&1&0 & & & & & \\
+C & 1&1&0&1&0 & 2&1&3&1&0 & & & & & \\
+D & 1&1&1&1&0 & 1&1&2&2&1 & & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Ποια η ελάχιστη τιμή του x ώστε το σύστημα να είναι ασφαλές (safe state);
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 5 - Mutex/Deadlock, σελ. 35-60 (Lecture5\_Mutex.pdf)}
+
+\textbf{x = 2}
+
+Αφαιρούμε τις μέγιστες απαιτήσεις από τις εκχωρήσεις:
+A: 0 1 0 0 2, B: 0 2 1 0 0, C: 1 0 3 0 0, D: 0 0 1 1 1
+
+Η μόνη διεργασία που μπορεί να ξεκινήσει είναι η D (χρειάζεται 1 πόρο τύπου 3).
+Μετά την ολοκλήρωση της D, οι διαθέσιμοι πόροι γίνονται:
+Αρχικοί (0,0,x,1,1) + D(1,1,1,1,0) = (1,1, x+1, 2, 1).
+
+Η C χρειάζεται 3 πόρους τύπου 3 (Need[3]=3).
+Για να τρέξει η C, πρέπει $x+1 \geq 3 \Rightarrow x \geq 2$.
+
+Άρα \textbf{x = 2}.
+(Σημείωση: Η αρχική απάντηση x=1 θα οδηγούσε σε αδιέξοδο μετά την D καθώς η C δεν θα είχε αρκετούς πόρους. Επίσης, παρατηρείται ότι η διεργασία A απαιτεί 3 πόρους τύπου 5 συνολικά (Max), ενώ το σύστημα διαθέτει μόνο 1+1=2. Αυτό καθιστά το safe state αδύνατο θεωρητικά, υποδεικνύοντας τυπογραφικό λάθος στην εκφώνηση, αλλά το x=2 είναι η τιμή που επιτρέπει στη C να τρέξει).
+\end{answer}
+
+%% ═══════════════════════════════════════════════════════════════════
+\section{Διαχείριση Μνήμης}
+%% ═══════════════════════════════════════════════════════════════════
+
+\begin{question}[Ερώτηση 5.1 - Memory Segments]
+Σε ποιο τμήμα της μνήμης αποθηκεύονται οι μεταβλητές i, j και k;
+
+\begin{lstlisting}[language=C]
+int i;
+int main() {
+    int j;
+    int *k = (int *) malloc(sizeof(int));
+}
+\end{lstlisting}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 6 - Memory, σελ. 1-6 (Lecture6\_Memory.pdf)}
+
+\begin{itemize}
+    \item \textbf{i} → BSS (uninitialized global variable)
+    \item \textbf{j} → Stack (local variable)
+    \item \textbf{*k} → Heap (dynamically allocated)
+\end{itemize}
+\end{answer}
+
+\begin{question}[Ερώτηση 5.2 - Αλγόριθμοι Τοποθέτησης Μνήμης]
+Αντιστοιχίστε τους αλγορίθμους ανάθεσης μνήμης με τις περιγραφές τους.
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 6 - Memory, σελ. 11-21 (Lecture6\_Memory.pdf)}
+
+\begin{itemize}
+    \item \textbf{First-fit:} Σαρώνει από την αρχή και διαλέγει το πρώτο διαθέσιμο μπλοκ
+    \item \textbf{Best-fit:} Επιλέγει το μπλοκ με την πλησιέστερη χωρητικότητα
+    \item \textbf{Next-fit:} Σαρώνει από το σημείο της τελευταίας τοποθέτησης
+    \item \textbf{Buddy System:} Ο χώρος θεωρείται ενιαίο τμήμα μεγέθους $2^U$
+\end{itemize}
+\end{answer}
+
+%% ═══════════════════════════════════════════════════════════════════
+\section{Εικονική Μνήμη και TLB}
+%% ═══════════════════════════════════════════════════════════════════
+
+\begin{question}[Ερώτηση 6.1 - Virtual Memory System]
+Θεωρείστε ένα σύστημα ιδεατής μνήμης με:
+\begin{itemize}
+    \item Μέγεθος σελίδας = $2^{12}$ bytes
+    \item Χωρητικότητα φυσικής μνήμης: $2^{24}$ bytes
+    \item Χωρητικότητα λογικού χώρου διευθύνσεων = $2^{32}$ bytes
+    \item Χωρητικότητα TLB = $2^6$ bytes
+\end{itemize}
+
+\begin{enumerate}
+    \item Πόσα bits χρειάζονται για τον προσδιορισμό της λογικής διεύθυνσης;
+    \item Πόσες καταχωρήσεις του πίνακα σελίδων χωράνε στο TLB;
+    \item Πόσες καταχωρήσεις πίνακα σελίδων χρειάζονται για όλο τον λογικό χώρο;
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 7 - Virtual Memory, σελ. 1-21 (Lecture7\_Virtual.pdf)}
+
+\begin{enumerate}
+    \item \textbf{32 bits} (λογικός χώρος = $2^{32}$)
+    \item \textbf{16} ($(2^6 \times 8) / 32 = 16$)
+    \item \textbf{1048576} ($2^{32} / 2^{12} = 2^{20}$)
+\end{enumerate}
+\end{answer}
+
+\begin{question}[Ερώτηση 6.2 - TLB Hit Rate]
+Ένα σύστημα κρατά τους πίνακες σελίδων στην κύρια μνήμη. Ο χρόνος ανάγνωσης είναι 40nsec. Το TLB έχει χρόνο αναζήτησης 10nsec. Ποιο πρέπει να είναι το ποσοστό επιτυχίας (hit-rate) του TLB ώστε ο χρόνος ανάγνωσης να μειωθεί σε 22nsec;
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 6 - Memory (TLB), σελ. 26-31 (Lecture6\_Memory.pdf) + Lecture 7, σελ. 1-11 (Lecture7\_Virtual.pdf)}
+
+\textbf{70\%}
+
+$p \times 10 + (1-p) \times (40+10) = 22$
+
+$10p + 50 - 50p = 22$
+
+$-40p = -28$
+
+$p = 0.7 = \textbf{70\%}$
+\end{answer}
+
+\begin{question}[Ερώτηση 6.3 - Address Bits]
+Έστω φυσική μνήμη που χωράει 32 πλαίσια σελίδας, με χώρο λογικών διευθύνσεων που αποτελείται από 64 σελίδες, με 4096 λέξεις η καθεμία.
+
+\begin{enumerate}
+    \item Πόσα bits υπάρχουν στον λογικό χώρο διευθύνσεων;
+    \item Πόσα bits υπάρχουν στον φυσικό χώρο διευθύνσεων;
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 6 - Memory, σελ. 28-35 (Lecture6\_Memory.pdf)}
+
+\begin{enumerate}
+    \item \textbf{Λογικός Χώρος (Logical Address):}
+    \begin{itemize}
+        \item Μέγεθος Σελίδας = 4096 λέξεις = $2^{12}$. Άρα το \textbf{Offset} χρειάζεται \textbf{12 bits}.
+        \item Αριθμός Σελίδων = 64 = $2^6$. Άρα το \textbf{Page Number} χρειάζεται \textbf{6 bits}.
+        \item Συνολικά bits = Page Number + Offset = $6 + 12 =$ \textbf{18 bits}.
+    \end{itemize}
+
+    \item \textbf{Φυσικός Χώρος (Physical Address):}
+    \begin{itemize}
+        \item Το Offset παραμένει ίδιο (\textbf{12 bits}).
+        \item Αριθμός Πλαισίων (Frames) = 32 = $2^5$. Άρα το \textbf{Frame Number} χρειάζεται \textbf{5 bits}.
+        \item Συνολικά bits = Frame Number + Offset = $5 + 12 =$ \textbf{17 bits}.
+    \end{itemize}
+\end{enumerate}
+\end{answer}
+
+%% ═══════════════════════════════════════════════════════════════════
+\section{Page Faults και LRU}
+%% ═══════════════════════════════════════════════════════════════════
+
+\begin{question}[Ερώτηση 7.1 - Page Faults με LRU]
+Δίνεται η ακολουθία: 1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6.
+
+Πόσα σφάλματα σελίδας (page faults) θα συμβούν αν η μνήμη είναι χωρισμένη σε 4 πλαίσια σελίδων και η πολιτική εναλλαγής είναι LRU;
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 7 - Virtual Memory (LRU), σελ. 36-38 (Lecture7\_Virtual.pdf)}
+
+\textbf{10 page faults}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Ref} & \textbf{F1} & \textbf{F2} & \textbf{F3} & \textbf{F4} & \textbf{Status} \\ \hline
+1 & 1 & - & - & - & Fault \\
+2 & 1 & 2 & - & - & Fault \\
+3 & 1 & 2 & 3 & - & Fault \\
+4 & 1 & 2 & 3 & 4 & Fault \\
+2 & 1 & 2 & 3 & 4 & Hit \\
+1 & 1 & 2 & 3 & 4 & Hit \\
+5 & 1 & 2 & 5 & 4 & Fault (Rep 3) \\
+6 & 1 & 2 & 5 & 6 & Fault (Rep 4) \\
+2 & 1 & 2 & 5 & 6 & Hit \\
+1 & 1 & 2 & 5 & 6 & Hit \\
+2 & 1 & 2 & 5 & 6 & Hit \\
+3 & 1 & 2 & 3 & 6 & Fault (Rep 5) \\
+7 & 1 & 2 & 3 & 7 & Fault (Rep 6) \\
+6 & 6 & 2 & 3 & 7 & Fault (Rep 1) \\
+3 & 6 & 2 & 3 & 7 & Hit \\
+2 & 6 & 2 & 3 & 7 & Hit \\
+1 & 6 & 1 & 3 & 7 & Fault (Rep 2) \\
+2 & 6 & 1 & 2 & 7 & Fault (Rep 3) \\
+3 & 6 & 1 & 2 & 3 & Fault (Rep 7) \\
+6 & 6 & 1 & 2 & 3 & Hit \\ \hline
+\end{tabular}
+\end{center}
+
+\textit{Σημείωση: Με LRU αντικαθιστούμε τη σελίδα που χρησιμοποιήθηκε λιγότερο πρόσφατα.}
+\end{answer}
+
+\begin{question}[Ερώτηση 7.2 - Page Faults με LRU]
+Δίνεται: 4, 5, 3, 6, 3, 1, 5, 1, 5, 6, 2, 3, 5, 1, 5, 1, 4, 3, 5, 1.
+
+4 πλαίσια, LRU. Πόσα page faults;
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 7 - Virtual Memory (LRU), σελ. 36-38 (Lecture7\_Virtual.pdf)}
+
+\textbf{9 page faults}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Ref} & \textbf{F1} & \textbf{F2} & \textbf{F3} & \textbf{F4} & \textbf{Status} \\ \hline
+4 & 4 & - & - & - & Fault \\
+5 & 4 & 5 & - & - & Fault \\
+3 & 4 & 5 & 3 & - & Fault \\
+6 & 4 & 5 & 3 & 6 & Fault \\
+3 & 4 & 5 & 3 & 6 & Hit \\
+1 & 1 & 5 & 3 & 6 & Fault (Rep 4) \\
+5 & 1 & 5 & 3 & 6 & Hit \\
+1 & 1 & 5 & 3 & 6 & Hit \\
+5 & 1 & 5 & 3 & 6 & Hit \\
+6 & 1 & 5 & 3 & 6 & Hit \\
+2 & 1 & 5 & 2 & 6 & Fault (Rep 3) \\
+3 & 3 & 5 & 2 & 6 & Fault (Rep 1) \\
+5 & 3 & 5 & 2 & 6 & Hit \\
+1 & 3 & 5 & 2 & 1 & Fault (Rep 6) \\
+5 & 3 & 5 & 2 & 1 & Hit \\
+1 & 3 & 5 & 2 & 1 & Hit \\
+4 & 3 & 5 & 4 & 1 & Fault (Rep 2) \\
+3 & 3 & 5 & 4 & 1 & Hit \\
+5 & 3 & 5 & 4 & 1 & Hit \\
+1 & 3 & 5 & 4 & 1 & Hit \\ \hline
+\end{tabular}
+\end{center}
+\end{answer}
+
+\begin{question}[Ερώτηση 7.3 - Page Faults με LRU]
+Δίνεται: 4, 5, 3, 3, 6, 1, 6, 5, 1, 2, 3, 5, 1, 5, 1, 4, 3, 5, 5.
+
+4 πλαίσια, LRU. Πόσα page faults;
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 7 - Virtual Memory (LRU), σελ. 36-38 (Lecture7\_Virtual.pdf)}
+
+\textbf{8 page faults}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Ref} & \textbf{F1} & \textbf{F2} & \textbf{F3} & \textbf{F4} & \textbf{Status} \\ \hline
+4 & 4 & - & - & - & Fault \\
+5 & 4 & 5 & - & - & Fault \\
+3 & 4 & 5 & 3 & - & Fault \\
+3 & 4 & 5 & 3 & - & Hit \\
+6 & 4 & 5 & 3 & 6 & Fault \\
+1 & 1 & 5 & 3 & 6 & Fault (Rep 4) \\
+6 & 1 & 5 & 3 & 6 & Hit \\
+5 & 1 & 5 & 3 & 6 & Hit \\
+1 & 1 & 5 & 3 & 6 & Hit \\
+2 & 1 & 5 & 2 & 6 & Fault (Rep 3) \\
+3 & 1 & 5 & 2 & 3 & Fault (Rep 6) \\
+5 & 1 & 5 & 2 & 3 & Hit \\
+1 & 1 & 5 & 2 & 3 & Hit \\
+5 & 1 & 5 & 2 & 3 & Hit \\
+1 & 1 & 5 & 2 & 3 & Hit \\
+4 & 1 & 5 & 4 & 3 & Fault (Rep 2) \\
+3 & 1 & 5 & 4 & 3 & Hit \\
+5 & 1 & 5 & 4 & 3 & Hit \\
+5 & 1 & 5 & 4 & 3 & Hit \\ \hline
+\end{tabular}
+\end{center}
+\end{answer}
+
+\begin{question}[Ερώτηση 7.4 - Page Table Translation]
+Πίνακας σελίδων:
+
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+\textbf{Εικονική Σελίδα} & \textbf{Φυσική Σελίδα} \\
+\midrule
+0 & 3 \\
+1 & - \\
+2 & 0 \\
+3 & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Η σελίδα έχει μέγεθος 1024 θέσεις. Σε ποια φυσική διεύθυνση αντιστοιχεί η εικονική διεύθυνση (3, 512);
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 6 (σελ. 28-35) + Lecture 7 (σελ. 1-11)}
+
+Εικονική σελίδα 3 → Φυσική σελίδα 4
+
+$4 \times 1024 + 512 = 4096 + 512 = \textbf{4608}$
+\end{answer}
+
+%% ═══════════════════════════════════════════════════════════════════
+\section{Δρομολόγηση Δίσκου}
+%% ═══════════════════════════════════════════════════════════════════
+
+\begin{question}[Ερώτηση 8.1 - SSTF]
+Δίσκος με 5000 ατράκτους (0-4999). Κεφαλή στην 143, προηγούμενη αίτηση στην 125. Ουρά αιτήσεων (FIFO): 86, 1470, 913, 1774, 948, 1509, 1022, 1750, 130.
+
+Ποια είναι η συνολική απόσταση με SSTF;
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 9 - Disk Scheduling, σελ. 35-39 (Lecture9\_Disk\_Sch.pdf)}
+
+SSTF = η κεφαλή πηγαίνει πάντα στην πιό κοντινή.
+
+Σειρά: 143 → 130 → 86 → 913 → 948 → 1022 → 1470 → 1509 → 1750 → 1774
+
+Συνολική απόσταση: \textbf{1745 ατράκτοι}
+\end{answer}
+
+%% ═══════════════════════════════════════════════════════════════════
+\section{Διεργασίες και fork()}
+%% ═══════════════════════════════════════════════════════════════════
+
+\begin{question}[Ερώτηση 9.1 - fork() Shared Memory]
+Ποια από τα παρακάτω μοιράζονται μια πατρική και μια θυγατρική διεργασία μετά από fork();
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 3 - Process, σελ. 32-47 (Lecture3\_Process.pdf)}
+
+\textbf{Τμήματα κοινής μνήμης (Shared memory segments)}
+
+Η στοίβα και ο σωρός είναι copy-on-write.
+\end{answer}
+
+\begin{question}[Ερώτηση 9.2 - fork() Hello]
+\begin{lstlisting}[language=C]
+#include <stdio.h>
+#include <unistd.h>
+
+int main() {
+    fork(); printf("Hello\n");  // 2 processes
+    fork(); printf("Hello\n");  // 4 processes
+    fork(); printf("Hello\n");  // 8 processes
+    return 0;
+}
+\end{lstlisting}
+
+Πόσες φορές θα εκτυπωθεί η συμβολοσειρά "Hello";
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 3 - Process, σελ. 32-47 (Lecture3\_Process.pdf)}
+
+$2 + 4 + 8 = \textbf{14}$ φορές
+\end{answer}
+
+%% ═══════════════════════════════════════════════════════════════════
+\section{Signals και System Calls}
+%% ═══════════════════════════════════════════════════════════════════
+
+\begin{question}[Ερώτηση 10.1 - Signal System Call]
+Επιλέξτε την κλήση συστήματος που χρησιμοποιείται για να σταλεί ένα σήμα (signal) σε σύστημα UNIX.
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 3 - Process (Signals), σελ. 42-54 (Lecture3\_Process.pdf)}
+
+\textbf{kill} (και \textbf{sigsend})
+\end{answer}
+
+%% ═══════════════════════════════════════════════════════════════════
+\section{Δείκτες και Μνήμη}
+%% ═══════════════════════════════════════════════════════════════════
+
+\begin{question}[Ερώτηση 11.1 - Pointer Problems]
+Ποια από τις παρακάτω συναρτήσεις μπορεί να προκαλέσει πρόβλημα;
+
+\begin{lstlisting}[language=C]
+[P1] int* g(void) {
+    int x = 10;
+    return (&x);  // Returning address of local variable!
+}
+
+[P2] int* g(void) {
+    int *px;
+    *px = 10;     // Dereferencing uninitialized pointer!
+    return px;
+}
+
+[P3] int* g(void) {
+    int *px;
+    px = (int*) malloc(sizeof(int));
+    *px = 10;     // OK - properly allocated
+    return px;
+}
+\end{lstlisting}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 6 - Memory (Stack/Heap), σελ. 1-11 (Lecture6\_Memory.pdf)}
+
+\textbf{P1 και P2}
+\begin{itemize}
+    \item P1: Επιστρέφει διεύθυνση τοπικής μεταβλητής (dangling pointer)
+    \item P2: Αποαναφορά μη αρχικοποιημένου δείκτη (undefined behavior)
+\end{itemize}
+\end{answer}
+
+
+
+
+%% ╔═══════════════════════════════════════════════════════════════════╗
+%% ║                   ΜΕΡΟΣ Β: ΘΕΜΑΤΑ ΑΝΑ ΕΞΕΤΑΣΤΙΚΗ                  ║
+%% ╚═══════════════════════════════════════════════════════════════════╝
+
+\part{Θέματα ανά Εξεταστική Περίοδο}
+
+
+%% ═══════════════════════════════════════════════════════════════════
+\section{Ιούνιος 2020}
+%% ═══════════════════════════════════════════════════════════════════
+
+\begin{question}[Ερώτηση 1 - Priority Scheduling]
+Πέντε διαδικασίες Process A έως E, φτάνουν σε ένα κέντρο υπολογιστών σχεδόν την ίδια χρονική στιγμή. Έχουν απαιτούμενους χρόνους λειτουργίας στη στήλη Χρόνος σε λεπτά. Οι προτεραιότητές τους είναι στη στήλη Προτεραιότητα αντίστοιχα, με την 5 να είναι η χαμηλότερη προτεραιότητα.
+
+\begin{center}
+\begin{tabular}{c|c|c}
+\toprule
+\textbf{Διεργασία} & \textbf{Χρόνος} & \textbf{Προτεραιότητα} \\
+\midrule
+A & 6 & 3 \\
+B & 10 & 5 \\
+C & 2 & 2 \\
+D & 4 & 1 \\
+E & 8 & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Μια μόνο διεργασία μπορεί να εκτελείται κάθε φορά. Να καθορίσετε τον χρόνο που θα κάνει για να τελειώσει η κάθε διεργασία για τον αλγόριθμο χρονοπρογραμματισμού: Προτεραιότητες. Αγνοήστε το χρόνο για την εναλλαγή διεργασιών.
+\begin{center}
+\includegraphics[width=0.8\textwidth]{Q1.png}
+\end{center}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 8 - Process Scheduling, σελ. 16-28 (Lecture8\_Proc\_Sch.pdf)}
+
+Σειρά εκτέλεσης (μικρότερος αριθμός = υψηλότερη προτεραιότητα): D → C → A → E → B
+
+\begin{center}
+\begin{tabular}{c|c}
+\toprule
+\textbf{Διεργασία} & \textbf{Χρόνος διεκπεραίωσης} \\
+\midrule
+D & 4 \\
+C & 6 \\
+A & 12 \\
+E & 20 \\
+B & 30 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{answer}
+
+\begin{question}[Ερώτηση 2 - Memory Allocation Algorithms]
+Να αντιστοιχηθούν οι παρακάτω μέθοδοι ανάθεσης μνήμης με τις φράσεις που ταιριάζουν πιο καλά στη περιγραφή των πλεονεκτημάτων και μειονεκτημάτων τους:
+\begin{center}
+\includegraphics[width=0.8\textwidth]{Q2.png}
+\end{center}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 6 - Memory, σελ. 11-21 (Lecture6\_Memory.pdf)}
+
+\begin{itemize}
+    \item \textbf{Σύστημα Ζευγών (Buddy System):} Γρήγορη στην αναζήτηση και ανασύσταση. Δημιουργεί πολύ μεγάλα ελεύθερα τμήματα μνήμης.
+    \item \textbf{Επόμενο (Next):} Συνεχίζει από την τελευταία θέση τοποθέτησης, συνήθως λίγο πιο γρήγορο από First-fit με παρόμοιο κατακερματισμό.
+    \item \textbf{Βέλτιστη (Best):} Συνήθως αργή στην αναζήτηση (ψάχνει όλη τη λίστα) και δημιουργεί πολλά μικρά κενά.
+    \item \textbf{Πρώτη (First):} Σαρώνει από την αρχή.
+\end{itemize}
+\end{answer}
+
+\begin{question}[Ερώτηση 3 - FIFO Page Faults]
+Θεωρείστε εικονική μνήμη όπου M σελίδες μπορούν να είναι ταυτόχρονα αποθηκευμένες στην κύρια μνήμη. Έστω η εξής ακολουθία από αιτήματα:
+
+$P_1, P_2, \ldots, P_N, P_1, P_2, \ldots, P_N$
+
+με M ο αριθμός των διακριτών αιτημάτων.
+
+Θεωρούμε ότι η ακολουθία των M αιτημάτων έχει τυχαία σειρά, και αρχικά καμιά σελίδα δεν βρίσκεται στην κύρια μνήμη.
+
+\begin{enumerate}
+    \item Υποθέστε $N = 2M$ και ότι χρησιμοποιείται η πολιτική FIFO για την αντικατάσταση σελίδων. Αν η ακολουθία $p_1, p_2, \ldots, p_N$ επαναλαμβάνεται τρεις φορές, τότε ο αριθμός των σφαλμάτων σελίδας (page faults) είναι:
+    \item Αν η ακολουθία των M αιτημάτων επαναληφθεί πολλαπλές φορές, ποια/ποιες από τις παρακάτω προτάσεις είναι αληθείς;
+    \begin{itemize}
+        \item Τα λιγότερα σφάλματα σελίδας συμβαίνουν όταν $M \geq N$
+        \item Οι πολιτικές LRU και FIFO επιφέρουν τον ίδιο αριθμό σφαλμάτων σελίδας
+        \item Η πολιτική LIFO έχει τα λιγότερα δυνατά σφάλματα σελίδας
+    \end{itemize}
+\end{enumerate}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{Q3.png}
+\end{center}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 7 - Virtual Memory, σελ. 31-38 (Lecture7\_Virtual.pdf)}
+
+\begin{enumerate}
+    \item Με $N = 2M$: Όλες οι σελίδες → \textbf{$3N$} page faults (κάθε πρόσβαση είναι miss)
+    \item \textbf{Τα λιγότερα σφάλματα συμβαίνουν όταν $M \geq N$}
+\end{enumerate}
+\end{answer}
+
+\begin{question}[Ερώτηση 4 - LRU Page Faults]
+Δίνεται η παρακάτω ακολουθία με την οποία προσπελάζονται σελίδες μνήμης (page reference string):
+4, 5, 3, 3, 6, 1, 6, 5, 1, 2, 3, 5, 1, 5, 1, 4, 3, 5, 5.
+
+Πόσα σφάλματα σελίδας (page faults) θα συμβούν για την παραπάνω ακολουθία σελίδων, αν η μνήμη είναι χωρισμένη σε τέσσερα (4) πλαίσια σελίδων (frames) και η πολιτική εναλλαγής είναι η LRU;
+\begin{center}
+\includegraphics[width=0.8\textwidth]{Q4.png}
+\end{center}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 7 - Virtual Memory, σελ. 36-38 (Lecture7\_Virtual.pdf)}
+
+\textbf{8 page faults}
+\end{answer}
+
+\begin{question}[Ερώτηση 5 - Mutex and Locks]
+Έστω δύο νήματα T1 και T2 που εκτελούνται ταυτόχρονα και αλλάζουν τις global μεταβλητές A, B και C για τις οποίες θα πρέπει πάντα το άθροισμα A+B+C να παραμένει αμετάβλητο κάνοντας χρήση mutex mA και mB.
+
+Ποιοι από τους παρακάτω κώδικες διατηρούν το αμετάβλητο;
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 5 - Mutex, σελ. 1-26 (Lecture5\_Mutex.pdf)}
+
+Η σωστή απάντηση εξαρτάται από τη σειρά lock/unlock. Γενικά:
+\begin{itemize}
+    \item Πρέπει να κλειδώνονται όλα τα mutex πριν την αλλαγή
+    \item Πρέπει να ξεκλειδώνονται με αντίστροφη σειρά
+\end{itemize}
+\end{answer}
+
+\begin{question}[Ερώτηση 6 - TLB Hit Rate]
+Ένα σύστημα κρατά τους πίνακες σελίδων των διεργασιών στην κύρια μνήμη. Ο χρόνος ανάγνωσης μιας εισόδου του πίνακα σελίδων είναι 40nsec. Για να μειωθεί η καθυστέρηση το σύστημα χρησιμοποιεί TLB στο οποίο η αναζήτηση διαρκεί 10nsec. Ποιο πρέπει να είναι το ποσοστό επιτυχίας (hit-rate) του TLB ώστε ο χρόνος ανάγνωσης να μειωθεί σε 22nsec;
+\begin{center}
+\includegraphics[width=0.8\textwidth]{Q6.png}
+\end{center}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 6 - Memory, σελ. 26-31 (Lecture6\_Memory.pdf)}
+
+$p \times 10 + (1-p) \times (40+10) = 22$
+
+$10p + 50 - 50p = 22 \Rightarrow -40p = -28 \Rightarrow p = 0.7$
+
+\textbf{Απάντηση: 70\%}
+\end{answer}
+
+\begin{question}[Ερώτηση 7 - Bash Script]
+Έχετε όλα τα αρχεία των εξετάσεων σε φάκελο με δομή os/exams/YYYY/MM/NNNN-exam.md όπου YYYY είναι το έτος με τιμές 1997 έως και 2019, MM ο μήνας με τιμές 02, 06 και 09, και NNNN το ΑΕΜ των φοιτητών που συμμετείχαν αντίστοιχα. Γράψτε script να μετακινήσει όλα τα αρχεία exam.md από το os/exams σε νέο φάκελο os/all-exams χωρίς ιεραρχία φακέλων αλλά με όνομα YYYY-MM-NNNN-exam.md.
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Όπως έγινε στο εργαστήριο}
+
+\begin{lstlisting}[language=bash]
+#!/bin/bash
+mkdir -p os/all-exams
+for file in os/exams/*/*/*.md; do
+    year=$(echo $file | cut -d'/' -f3)
+    month=$(echo $file | cut -d'/' -f4)
+    name=$(basename $file)
+    mv "$file" "os/all-exams/${year}-${month}-${name}"
+done
+\end{lstlisting}
+\end{answer}
+
+\begin{question}[Ερώτηση 8 - Signals]
+Επιλέξτε μία η περισσότερες κλήσεις συστήματος (system call) που χρησιμοποιούνται για να σταλεί ένα σήμα (signal) σε σύστημα UNIX.
+
+\begin{itemize}
+    \item a. sigsend
+    \item b. send
+    \item c. kill
+    \item d. sig
+\end{itemize}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{Q8.png}
+\end{center}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 3 - Process (Signals), σελ. 42-54 (Lecture3\_Process.pdf)}
+
+\textbf{a. sigsend} και \textbf{c. kill}
+\end{answer}
+
+\begin{question}[Ερώτηση 9 - Address Bits]
+Consider a logical address space of 64 pages of 4096 words each, mapped onto a physical memory of 32 frames.
+
+\begin{enumerate}
+    \item How many bits are there in the logical address?
+    \item How many bits are there in the physical address?
+\end{enumerate}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{Q9.png}
+\end{center}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 6 - Memory, σελ. 28-35 (Lecture6\_Memory.pdf)}
+
+\begin{enumerate}
+    \item 64 pages = $2^6$ → 6 bits + offset 12 bits = \textbf{18 bits}
+    \item 32 frames = $2^5$ → 5 bits + offset 12 bits = \textbf{17 bits}
+\end{enumerate}
+\end{answer}
+
+\begin{question}[Ερώτηση 10 - fork() Shared Memory]
+Ποια από τα παρακάτω μοιράζονται μια πατρική και μια θυγατρική διεργασία όταν η δεύτερη έχει δημιουργηθεί από την πρώτη με την κλήση συστήματος fork().
+
+\begin{itemize}
+    \item a. Τμήματα κοινής μνήμης (Shared memory segments)
+    \item b. Σωρός (Heap)
+    \item c. Στοίβα (Stack)
+\end{itemize}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{Q10.png}
+\end{center}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 3 - Process, σελ. 32-47 (Lecture3\_Process.pdf)}
+
+\textbf{a. Τμήματα κοινής μνήμης (Shared memory segments)}
+
+Η στοίβα και ο σωρός αντιγράφονται (copy-on-write), δεν μοιράζονται.
+\end{answer}
+
+
+
+%% ═══════════════════════════════════════════════════════════════════
+\section{Σεπτέμβριος 2020}
+%% ═══════════════════════════════════════════════════════════════════
+
+\begin{question}[Ερώτηση 1 - Fish Functions Matching]
+Αντιστοιχίστε τις συναρτήσεις με την αντίστοιχη περιγραφή:
+
+\begin{lstlisting}[language=bash]
+function fun1
+    du -a $argv | sort -n -r | head -n 5
+end
+
+function fun2
+    ls -alh $argv | grep '96B'
+end
+
+function fun3
+    for x in (seq 0 9)
+        mkdir $argv'_'$x
+    end
+end
+
+function fun4
+    grep '^p.ar$' $argv
+end
+
+function fun5
+    mkdir $argv && cd $argv
+end
+\end{lstlisting}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{Sep20_Q1a.png}
+\includegraphics[width=0.8\textwidth]{Sep20_Q1b.png}
+\end{center}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Όπως έγινε στο εργαστήριο}
+
+\begin{itemize}
+    \item \textbf{fun1:} Ταξινομεί τα αρχεία κατά μέγεθος και εμφανίζει τα 5 μεγαλύτερα
+    \item \textbf{fun2:} Εντοπίζει την συμβολοσειρά 96B στα στοιχεία αρχείων
+    \item \textbf{fun3:} Δημιουργεί καταλόγους με κατάληξη \_0 έως \_9
+    \item \textbf{fun4:} Βρίσκει γραμμές που ξεκινούν με p, έχουν οποιοδήποτε χαρακτήρα, και τελειώνουν σε ar
+    \item \textbf{fun5:} Δημιουργεί φάκελο και μεταβαίνει σε αυτόν
+\end{itemize}
+\end{answer}
+
+\begin{question}[Ερώτηση 2 - Page Faults με LRU]
+Δίνεται η παρακάτω ακολουθία με την οποία προσπελάζονται σελίδες μνήμης (page reference string):
+4, 5, 3, 6, 3, 1, 5, 1, 5, 6, 2, 3, 5, 1, 4, 3, 5, 1.
+
+Πόσα σφάλματα σελίδας (page faults) θα συμβούν για την παραπάνω ακολουθία σελίδων, αν η μνήμη είναι χωρισμένη σε τέσσερα (4) πλαίσια σελίδων (frames) και η πολιτική εναλλαγής είναι η LRU;
+Υποθέστε ότι όλα τα πλαίσια σελίδων είναι αρχικά άδεια και κάθε σελίδα που προσπελάζεται για πρώτη φορά προκαλεί σφάλμα σελίδας.
+\begin{center}
+\includegraphics[width=0.8\textwidth]{Sep20_Q2.png}
+\end{center}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 7 - Virtual Memory (LRU), σελ. 36-38 (Lecture7\_Virtual.pdf)}
+
+\textbf{9 page faults}
+\end{answer}
+
+\begin{question}[Ερώτηση 3 - fork() Hello]
+Όταν τρέξετε το παρακάτω πρόγραμμα:
+
+\begin{lstlisting}[language=C]
+#include <stdio.h>
+#include <unistd.h>
+int main()
+{
+    fork(); printf("Hello world!");
+    fork(); printf("Hello world!");
+    fork(); printf("Hello world!");
+    
+    return 0;
+}
+\end{lstlisting}
+
+Πόσες φορές θα εμφανιστεί στην οθόνη η φράση "Hello world!";
+\begin{center}
+\includegraphics[width=0.8\textwidth]{Sep20_Q3.png}
+\end{center}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 3 - Process, σελ. 32-47 (Lecture3\_Process.pdf)}
+
+\textbf{14 φορές}
+
+\begin{itemize}
+    \item 1ο fork: 2 διεργασίες $\times$ 1 printf = 2 Hello
+    \item 2ο fork: 4 διεργασίες $\times$ 1 printf = 4 Hello
+    \item 3ο fork: 8 διεργασίες $\times$ 1 printf = 8 Hello
+    \item Σύνολο: $2 + 4 + 8 = 14$
+\end{itemize}
+\end{answer}
+
+\begin{question}[Ερώτηση 4 - Scheduling Starvation]
+Ποιοι αλγόριθμοι χρονοπρογραμματισμού από τους παρακάτω μπορούν να εγγυηθούν ότι η εργασία που κατατέθηκε προς εκτέλεση, θα εκτελεστεί σίγουρα;
+
+\begin{itemize}
+    \item a. Νεότερη πρώτα
+    \item b. Round-robin
+    \item c. Ποιο σύντομη πρώτα
+    \item d. Ουρά προτεραιότητας
+\end{itemize}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{Sep20_Q4.png}
+\end{center}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 8 - Process Scheduling, σελ. 16-28 (Lecture8\_Proc\_Sch.pdf)}
+
+\textbf{b. Round-robin}
+
+Οι αλγόριθμοι SJF, Νεότερη πρώτα και ουρά προτεραιότητας μπορούν να οδηγήσουν σε starvation (αν δεν υπάρχει aging).
+\end{answer}
+
+\begin{question}[Ερώτηση 5 - Page Table Translation]
+Ο παρακάτω πίνακας σελίδων δείχνει την αντιστοίχιση των εικονικών σελίδων μιας διεργασίας στις σελίδες της μνήμης του υπολογιστή.
+
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+\textbf{Εικονική Σελίδα} & \textbf{Φυσική Σελίδα} \\
+\midrule
+0 & 3 \\
+1 & - \\
+2 & 0 \\
+3 & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Η σελίδα έχει μέγεθος 1024 θέσεις και κάθε θέση έχει εικονική διεύθυνση της μορφής (p, d) όπου p είναι ο αριθμός της εικονικής σελίδας και d η απόσταση από την αρχή της σελίδας.
+
+Σε ποια διεύθυνση μνήμης αντιστοιχεί η εικονική διεύθυνση (3, 512);
+\begin{center}
+\includegraphics[width=0.8\textwidth]{Sep20_Q5.png}
+\end{center}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 6 (σελ. 28-35) + Lecture 7 (σελ. 1-11)}
+
+Εικονική σελίδα 3 → Φυσική σελίδα 4
+
+$4 \times 1024 + 512 = 4096 + 512 = \textbf{4608}$
+\end{answer}
+
+\begin{question}[Ερώτηση 6 - Address Bits]
+Έστω φυσική μνήμη που χωράει 32 πλαίσια σελίδας, με χώρο λογικών διευθύνσεων που αποτελείται από 64 σελίδες, με 4096 λέξεις η καθεμία.
+
+\begin{enumerate}
+    \item Πόσα bits υπάρχουν στον λογικό χώρο διευθύνσεων;
+    \item Πόσα bits υπάρχουν στον φυσικό χώρο διευθύνσεων;
+\end{enumerate}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{Sep20_Q6.png}
+\end{center}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 6 - Memory, σελ. 28-35 (Lecture6\_Memory.pdf)}
+
+\begin{enumerate}
+    \item 64 σελίδες = $2^6$ → 6 bits + offset 12 bits = \textbf{18 bits}
+    \item 32 frames = $2^5$ → 5 bits + offset 12 bits = \textbf{17 bits}
+\end{enumerate}
+\end{answer}
+
+\begin{question}[Ερώτηση 7 - TLB Hit Rate]
+Ένα σύστημα κρατά τους πίνακες σελίδων των διεργασιών στην κύρια μνήμη. Ο χρόνος ανάγνωσης μιας εισόδου του πίνακα σελίδων είναι 40nsec. Για να μειωθεί η καθυστέρηση το σύστημα χρησιμοποιεί TLB στο οποίο η αναζήτηση διαρκεί 10nsec. Ποιο πρέπει να είναι το ποσοστό επιτυχίας (hit-rate) του TLB ώστε ο χρόνος ανάγνωσης να μειωθεί σε 22nsec;
+
+Γράψτε το αποτέλεσμα επί τις εκατό, π.χ. αν το ποσοστό επιτυχίας πρέπει να είναι 25.5\%, τότε γράψτε στην απάντηση 25.5.
+\begin{center}
+\includegraphics[width=0.8\textwidth]{Sep20_Q7.png}
+\end{center}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 6 - Memory, σελ. 26-31 (Lecture6\_Memory.pdf)}
+
+$p \times 10 + (1-p) \times (40+10) = 22$
+
+$10p + 50 - 50p = 22 \Rightarrow -40p = -28 \Rightarrow p = 0.7$
+
+\textbf{Απάντηση: 0.7} (ή 70\%)
+\end{answer}
+
+\begin{question}[Ερώτηση 8 - Page Number και Offset]
+Αν το μέγεθος σελίδας (page size) είναι 2KB, η λογική διεύθυνση 4110 στο δεκαδικό σύστημα έχει:
+\begin{enumerate}
+    \item αριθμό σελίδας (page number): ?
+    \item μετατόπιση εντός της σελίδας: ?
+\end{enumerate}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{Sep20_Q8.png}
+\end{center}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 6 - Memory, σελ. 28-31 (Lecture6\_Memory.pdf)}
+
+\begin{enumerate}
+    \item $4110 \div 2048 = \textbf{2}$ (ακέραιο μέρος) - \textit{Σημ: Αν το μέγεθος ήταν 4KB, θα ήταν 1}
+    \item $4110 \mod 2048 = \textbf{14}$
+\end{enumerate}
+\end{answer}
+
+\begin{question}[Ερώτηση 9 - Virtual Memory System]
+Θεωρείστε ένα σύστημα ιδεατής μνήμης με τα ακόλουθα χαρακτηριστικά:
+\begin{itemize}
+    \item Μέγεθος σελίδας = $2^{11}$ bytes
+    \item Χωρητικότητα φυσικής μνήμης: $2^{25}$ bytes
+    \item Χωρητικότητα λογικού χώρου διευθύνσεων = $2^{32}$ bytes
+    \item Χωρητικότητα ενδιάμεσου χώρου μετάφρασης σελίδων (TLB) = $2^6$ bytes
+\end{itemize}
+
+\begin{enumerate}
+    \item Πόσες καταχωρήσεις πίνακα σελίδων χρειάζονται όταν ένα πρόγραμμα χρησιμοποιεί όλο τον χώρο των λογικών του διευθύνσεων;
+    \item Πόσα bits χρειάζονται για τον προσδιορισμό της λογικής διεύθυνσης;
+    \item Πόσες καταχωρήσεις του πίνακα σελίδων μπορούν να χωρέσουν στο χώρο TLB αν κάθε καταχώρηση περιέχει την απαραίτητη πληροφορία για τη μετάφραση από λογική σε φυσική;
+\end{enumerate}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{Sep20_Q9.png}
+\end{center}
+\end{question}
+
+\begin{answer}
+    \textit{[Πηγή] Lecture 7 - Virtual Memory, σελ. 1-21}
+
+    \textbf{Ανάλυση Δεδομένων:}
+    \begin{itemize}
+        \item Μέγεθος Σελίδας (Page Size): $2^{11}$ bytes $\Rightarrow$ \textbf{Offset = 11 bits}.
+        \item Λογικός Χώρος (Logical Space): $2^{32}$ bytes $\Rightarrow$ \textbf{Logical Address = 32 bits}.
+        \item Φυσική Μνήμη (Physical Memory): $2^{25}$ bytes $\Rightarrow$ \textbf{Physical Address = 25 bits}.
+        \item TLB Size: $2^6 = 64$ bytes.
+    \end{itemize}
+
+    \textbf{Απαντήσεις:}
+    \begin{enumerate}
+        \item \textbf{Καταχωρήσεις Πίνακα Σελίδων:}
+        $$ \frac{\text{Λογικός Χώρος}}{\text{Μέγεθος Σελίδας}} = \frac{2^{32}}{2^{11}} = 2^{32-11} = 2^{21} = \textbf{2.097.152 καταχωρήσεις} $$
+
+        \item \textbf{Bits Λογικής Διεύθυνσης:}
+        Αφού ο λογικός χώρος είναι $2^{32}$, απαιτούνται \textbf{32 bits}.
+        (Από αυτά, τα 11 είναι offset και τα $32-11=21$ είναι ο αριθμός σελίδας VPN).
+
+        \item \textbf{Καταχωρήσεις TLB:}
+        
+        Η χωρητικότητα του TLB δίνεται ως $2^6 = 64$ bytes.
+        Μετατρέπουμε τα bytes σε bits: $64 \times 8 = 512$ bits.
+        
+        Υποθέτουμε ότι κάθε καταχώρηση (entry) απαιτεί \textbf{32 bits} (4 bytes).
+        Αυτό είναι μια τυπική θεώρηση (alignment σε λέξη μνήμης), όπου το PFN (14 bits) και τα bits ελέγχου χωράνε άνετα, αγνοώντας για χάρη της άσκησης το overhead του Tag ή θεωρώντας το συμπιεσμένο/implicit.
+        
+        Οπότε, ο αριθμός των καταχωρήσεων είναι:
+        $$ \frac{\text{Συνολικά Bits}}{\text{Bits ανά Εγγραφή}} = \frac{2^6 \times 8}{32} = \frac{512}{32} = \textbf{16 καταχωρήσεις} $$
+    \end{enumerate}
+\end{answer}
+
+\begin{question}[Ερώτηση 10 - Priority Scheduling]
+Πέντε διαδικασίες Process A έως E, φτάνουν σε ένα κέντρο υπολογιστών σχεδόν την ίδια χρονική στιγμή. Έχουν απαιτούμενους χρόνους λειτουργίας στη στήλη Χρόνος σε λεπτά. Οι προτεραιότητές τους είναι στη στήλη Προτεραιότητα αντίστοιχα, με την 5 να είναι η χαμηλότερη προτεραιότητα.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Διεργασία} & \textbf{Άφιξη} & \textbf{Διάρκεια} & \textbf{Προτεραιότητα} \\ \hline
+A & 0 & 6 & 3 \\ \hline
+B & 4 & 1 & 5 \\ \hline
+C & 7 & 3 & 2 \\ \hline
+D & 9 & 4 & 1 \\ \hline
+E & 10 & 2 & 4 \\ \hline
+\end{tabular}
+\end{center}
+
+Μια μόνο διεργασία μπορεί να εκτελείται κάθε φορά (μονοπρογραμματική εκτέλεση). Να καθορίσετε τον χρόνο που θα κάνει για να τελειώσει η κάθε διεργασία για τον αλγόριθμο χρονοπρογραμματισμού: Προτεραιότητες, με προεγχώρηση (preemptive).
+
+Ποιος είναι ο μέσος χρόνος αναμονής (στην ουρά) στο σύστημα;
+\begin{center}
+\includegraphics[width=0.8\textwidth]{Sep20_Q10.png}
+\end{center}
+\end{question}
+
+\begin{answer}
+    \textit{[Πηγή] Lecture 8 - Process Scheduling}
+
+    \textbf{Διαδικασία Εκτέλεσης (Gantt Chart):}
+    \begin{itemize}
+        \item \textbf{t=0:} Φτάνει η A (Prio 3). Εκτελείται η A.
+        \item \textbf{t=4:} Φτάνει η B (Prio 5). $3 > 5$ (Η A έχει υψηλότερη προτεραιότητα). Η A συνεχίζει.
+        \item \textbf{t=6:} Η A τερματίζει (Τέλος A). Στην ουρά: B. Εκτελείται η B.
+        \item \textbf{t=7:} Η B τερματίζει (Τέλος B). Φτάνει η C (Prio 2). Εκτελείται η C.
+        \item \textbf{t=9:} Φτάνει η D (Prio 1). $1 > 2$ (Η D έχει υψηλότερη). Η C διακόπτεται (Remaining: 1). Εκτελείται η D.
+        \item \textbf{t=10:} Φτάνει η E (Prio 4). $1 > 4$. Η D συνεχίζει.
+        \item \textbf{t=13:} Η D τερματίζει (Τέλος D). Στην ουρά: C (Prio 2, Rem 1), E (Prio 4, Needs 2). $2 > 4$. Εκτελείται η C.
+        \item \textbf{t=14:} Η C τερματίζει (Τέλος C). Εκτελείται η E.
+        \item \textbf{t=16:} Η E τερματίζει (Τέλος E).
+    \end{itemize}
+
+    \textbf{Χρόνοι Τερματισμού:}
+    \begin{itemize}
+        \item A: 6
+        \item B: 7
+        \item C: 14
+        \item D: 13
+        \item E: 16
+    \end{itemize}
+
+    \textbf{Χρόνοι Αναμονής (Τερματισμός - Άφιξη - Διάρκεια):}
+    \begin{itemize}
+        \item A: $6 - 0 - 6 = 0$
+        \item B: $7 - 4 - 1 = 2$
+        \item C: $14 - 7 - 3 = 4$
+        \item D: $13 - 9 - 4 = 0$
+        \item E: $16 - 10 - 2 = 4$
+    \end{itemize}
+
+    \textbf{Μέσος Χρόνος Αναμονής:}
+    $$\frac{0 + 2 + 4 + 0 + 4}{5} = \frac{10}{5} = \textbf{2.0 λεπτά}$$
+\end{answer}
+
+
+
+%% ═══════════════════════════════════════════════════════════════════
+\section{Σεπτέμβριος 2021}
+%% ═══════════════════════════════════════════════════════════════════
+
+\begin{question}[Ερώτημα 1 - Signals]
+Ίδιο με Ερώτημα 6 Φεβρουαρίου 2022.
+\end{question}
+
+\begin{question}[Ερώτημα 3 - fork()]
+\textit{[Πηγή] Lecture 3 - Process, σελ. 32-47 (Lecture3\_Process.pdf)}
+
+Ίδιο με Ερώτημα 10 Φεβρουαρίου 2022.
+\end{question}
+
+\begin{question}[Ερώτημα 4 - FIFO Page Faults]
+Θεωρείστε εικονική μνήμη όπου M σελίδες μπορούν να είναι ταυτόχρονα αποθηκευμένες στην κύρια μνήμη. Έστω η εξής ακολουθία από αιτήματα:
+
+$P_1, P_2, \ldots, P_N, P_1, P_2, \ldots, P_N$
+
+με M ο αριθμός των διακριτών αιτημάτων.
+
+Θεωρούμε ότι η ακολουθία των M αιτημάτων έχει τυχαία σειρά, και αρχικά καμιά σελίδα δεν βρίσκεται στην κύρια μνήμη.
+
+\begin{enumerate}
+    \item Υποθέστε $N = 2M$ και ότι χρησιμοποιείται η πολιτική FIFO για την αντικατάσταση σελίδων. Αν η ακολουθία $p_1, p_2, \ldots, p_N$ επαναλαμβάνεται τρεις φορές, τότε ο αριθμός των σφαλμάτων σελίδας (page faults) είναι:
+    \item Αν η ακολουθία των M αιτημάτων επαναληφθεί πολλαπλές φορές, ποια/ποιες από τις παρακάτω προτάσεις είναι αληθείς;
+    \begin{itemize}
+        \item Τα λιγότερα σφάλματα σελίδας συμβαίνουν όταν $M \geq N$
+        \item Οι πολιτικές LRU και FIFO επιφέρουν τον ίδιο αριθμό σφαλμάτων σελίδας
+        \item Η πολιτική LIFO έχει τα λιγότερα δυνατά σφάλματα σελίδας
+    \end{itemize}
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 7 - Virtual Memory, σελ. 31-38 (Lecture7\_Virtual.pdf)}
+
+\begin{enumerate}
+    \item Με $N = 2M$: Όλες οι σελίδες → \textbf{$3N$} page faults (κάθε πρόσβαση είναι miss)
+    \item \textbf{Τα λιγότερα σφάλματα συμβαίνουν όταν $M \geq N$}
+\end{enumerate}
+\end{answer}
+
+\begin{question}[Ερώτημα 5 - Scheduling Starvation]
+Ποιοι αλγόριθμοι μπορούν να προκαλέσουν starvation;
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 8 - Process Scheduling, σελ. 16-28 (Lecture8\_Proc\_Sch.pdf)}
+
+\begin{enumerate}[label=\alph*)]
+    \item Round-robin: \textbf{Starvation-free} (ίσο μερίδιο χρόνου)
+    \item Priority: Μπορεί να προκαλέσει στέρηση
+    \item SJF: Μπορεί να προκαλέσει στέρηση
+    \item Youngest first: Μπορεί να προκαλέσει στέρηση
+\end{enumerate}
+
+\textbf{Σωστά τα b, c, d}
+\end{answer}
+
+\begin{question}[Ερώτημα 6 - Page Faults]
+Τι είναι τα σφάλματα σελίδας;
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 7 - Virtual Memory, σελ. 36-42 (Lecture7\_Virtual.pdf)}
+
+Συμβαίνουν όταν η ζητούμενη σελίδα δεν βρίσκεται στη RAM. Το MMU ελέγχει και αν δεν υπάρχει, φορτώνεται από το δίσκο.
+\end{answer}
+
+\begin{question}[Ερώτημα 8 - Fish Script Photos]
+Έχετε όλες τις φωτογραφίες σας σε φάκελο με δομή \texttt{Photos/YYYY/MM} όπου YYYY είναι το έτος και MM ο μήνας αριθμητικά. Γράψτε fish script να μετακινήσει όλες τις καλοκαιρινές φωτογραφίες (μήνες 06, 07, 08) με κατάληξη .jpg από το \texttt{Photos} στο φάκελο \texttt{MySummerPhotos} με την ίδια δομή ανά έτος αλλά χωρίς τους φακέλους μήνα. Ο φάκελος \texttt{Photos/} δεν περιέχει άλλους φακέλους ή αρχεία εκτός από τα παραπάνω.
+
+Επιλέξτε το νούμερο της σωστής απάντησης (από τον κώδικα που δίνεται).
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Εργαστήριο Shell Scripting}
+
+\textbf{Σωστό το 3 (e)}
+
+Κώδικας (3):
+\begin{lstlisting}[language=bash]
+for year in (ls Photos)
+    mkdir -p MySummerPhotos/$year
+    for month in 06 07 08
+        cp Photos/$year/$month/*.jpg MySummerPhotos/$year/
+    end
+end
+\end{lstlisting}
+\end{answer}
+
+\begin{question}[Ερώτημα 9 - TLB Effect]
+Ένα σύστημα κρατά τους πίνακες σελίδων των διεργασιών στην κύρια μνήμη. Ο χρόνος ανάγνωσης μιας εισόδου του πίνακα σελίδων είναι 40nsec. Για να μειωθεί η καθυστέρηση το σύστημα χρησιμοποιεί TLB στο οποίο η αναζήτηση διαρκεί 10nsec. Ποιο πρέπει να είναι το ποσοστό επιτυχίας (hit-rate) του TLB ώστε ο χρόνος ανάγνωσης να μειωθεί σε 22nsec;
+
+\begin{enumerate}[label=\alph*.]
+    \item 20
+    \item 70
+    \item 75
+    \item 65
+    \item Άλλο
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 6/7 - Memory/Virtual}
+
+\textbf{Σωστό το b (70)}
+
+Υπολογισμός (Effective Access Time):
+Αν $h$ το hit rate:
+$EAT = h \times 10 + (1-h) \times (10 + 40)$
+$22 = 10h + 50 - 50h \Rightarrow 40h = 28 \Rightarrow h = 0.7 = 70\%$.
+\end{answer}
+
+\begin{question}[Ερώτημα 10 - TLB]
+Ένα βαθμωτό (αρχετυπικό) σύστημα τύπου στοιχείο προσπέλασης κρατά τα σημεία και μερίδια, με χρόνο κλήσης 40, 125, 200 και 300 nsec.
+Υπολογίστε ότι ένας υπολογιστής χρόνος αναβολής 10 ms και 19 ms και 200 nsec για χρονομετρητή ορίζεται.
+Υπόλοιπο: 20\%.
+
+\textbf{Απαίτηση}: 40.5.
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 6 - Memory, σελ. 26-31 (Lecture6\_Memory.pdf)}
+
+\textbf{Σωστό το 40.5}
+\end{answer}
+
+\begin{question}[Ερώτημα 11 - Linux Commands]
+Απαντήστε στις ακόλουθες ερωτήσεις:
+\begin{enumerate}
+    \item Ποια εντολή χρησιμοποιείται για τη μετονομασία ενός αρχείου;
+    \item Πώς εμφανίζετε όλες τις λεπτομέρειες για τα αρχεία στον υπάρχον φάκελο;
+    \item Πώς βλέπουμε λίστα από όλες τις διεργασίες που έχουμε ξεκινήσει;
+    \item Ποια εντολή εμφανίζει τον κατάλογο στον οποίο βρισκόμαστε;
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+    	\textit{[Πηγή] Όπως έγινε στο εργαστήριο}
+
+\begin{enumerate}
+    \item \texttt{mv}
+    \item \texttt{ls -l}
+    \item \texttt{jobs}
+    \item \texttt{pwd}
+\end{enumerate}
+\end{answer}
+
+\begin{question}[Ερώτημα 12 - Address Translation]
+Αν το μέγεθος σελίδας (page size) είναι 1KB, ποιοι είναι οι αριθμοί σελίδων (page numbers) και η μετατόπιση εντός της σελίδας (offset) για τις παρακάτω διευθύνσεις που δίνονται στο δεκαδικό σύστημα;
+\begin{enumerate}[label=\alph*.]
+    \item 3085
+    \item 42095
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+\begin{enumerate}[label=\alph*.]
+    \item $3085 = 3 \times 1024 + 13 \Rightarrow$ Page: 3, Offset: 13
+    \item $42095 = 41 \times 1024 + 111 \Rightarrow$ Page: 41, Offset: 111
+\end{enumerate}
+\end{answer}
+
+\begin{question}[Ερώτημα 13 - Αλγόριθμοι Τοποθέτησης Μνήμης]
+Να αντιστοιχίσετε τους παρακάτω αλγόριθμους με τις φράσεις που τους περιγράφουν καλύτερα:
+\begin{itemize}
+    \item \textbf{Σύστημα ζευγών (Buddy system)}
+    \item \textbf{Επόμενος (Next)}
+    \item \textbf{Βέλτιστος (Best)}
+    \item \textbf{Πρώτος (First)}
+\end{itemize}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 6 - Memory, σελ. 11-21 (Lecture6\_Memory.pdf)}
+
+\begin{itemize}
+    \item \textbf{Best-fit}: Επιλέγει μπλοκ πλησιέστερης χωρητικότητας
+    \item \textbf{First-fit}: Σαρώνει από αρχή, πρώτο κατάλληλο
+    \item \textbf{Next-fit}: Σαρώνει από τελευταία τοποθέτηση
+    \item \textbf{Buddy System}: Διαίρεση σε δυνάμεις του 2
+\end{itemize}
+\end{answer}
+
+
+
+%% ═══════════════════════════════════════════════════════════════════
+\section{Φεβρουάριος 2022}
+%% ═══════════════════════════════════════════════════════════════════
+
+\begin{question}[Ερώτημα 1 - Cache και Locality]
+Ποιες από τις παρακάτω προτάσεις σχετικά με τις κρυφές μνήμες είναι αληθείς;
+\begin{enumerate}[label=\Roman*.]
+    \item Μια κρυφή μνήμη απευθείας αντιστοίχισης (direct-mapped) μπορεί να έχει χαμηλότερο ποσοστό αποτυχίας από μια συσχετιστική (associative) κρυφή μνήμη του ίδιου μεγέθους (αριθμός μπλοκ).
+    \item Προγράμματα με υψηλή χωρική εντοπιότητα έχουν χαμηλό ποσοστό αστοχίας της κρυφής μνήμης, κυρίως επειδή διευθύνσεις γειτονικές προς αυτές που έχουν προσπελαστεί τείνουν να προσπελαστούν επίσης.
+    \item Προγράμματα με υψηλή χρονική εντοπιότητα έχουν χαμηλό ποσοστό αστοχίας της κρυφής μνήμης, κυρίως επειδή οι ίδιες ακριβώς διευθύνσεις αναφέρονται εκ νέου.
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+    \textit{[Πηγή] Lecture 6 - Memory, σελ. 1-11 (Lecture6\_Memory.pdf)}
+
+    \textbf{Σωστά τα I, II και III}
+
+    \textbf{Σημαντική Σημείωση για την Εκφώνηση:}
+    Στο πρωτότυπο θέμα, η πρόταση II πιθανότατα περιείχε τυπογραφικό λάθος (δίνοντας τον ορισμό της χρονικής εντοπιότητας αντί της χωρικής). Εδώ έχει διορθωθεί ώστε να είναι σωστή η πρόταση. Αν κρίνουμε αυστηρά το αρχικό κείμενο, η II θα ήταν Λάθος.
+    
+    \textbf{Ανάλυση:}
+    \begin{itemize}
+        \item \textbf{I: Σωστό (Corner Case).} Αν και γενικά οι συσχετιστικές μνήμες υπερέχουν, η πρόταση λέει "μπορεί". Αυτό είναι αληθές, καθώς σε συγκεκριμένα μοτίβα προσπέλασης (που προκαλούν thrashing στον αλγόριθμο LRU), μια direct-mapped cache μπορεί τυχαία να αποδώσει καλύτερα. Επομένως, τεχνικά η πρόταση είναι σωστή.
+        \item \textbf{II: Σωστό (Διορθωμένο).} Η \textbf{χωρική εντοπιότητα} αφορά την προσπέλαση \textit{γειτονικών} διευθύνσεων (π.χ. arrays). (Στο πρωτότυπο έλεγε "ίδιες διευθύνσεις", που είναι λάθος ορισμός).
+        \item \textbf{III: Σωστό.} Η \textbf{χρονική εντοπιότητα} αφορά την επαναλαμβανόμενη προσπέλαση της \textit{ίδιας} διεύθυνσης.
+    \end{itemize}
+\end{answer}
+
+\begin{question}[Ερώτημα 2 - Fish Functions]
+Αντιστοιχίστε τις συναρτήσεις με την αντίστοιχη περιγραφή.
+
+\begin{lstlisting}[language=bash]
+function fun1
+    for x in (seq 0 9)
+        touch $argv'_'$x
+    end
+end
+
+function fun2
+    du -a $argv | sort -n | head -n 5
+end
+\end{lstlisting}
+\end{question}
+
+\begin{answer}
+    	\textit{[Πηγή] Όπως έγινε στο εργαστήριο}
+
+\begin{enumerate}
+    \item Δημιουργεί καταλόγους με αρχή τη συμβολοσειρά εισόδου και κατάληξη 0-9
+    \item Εμφανίζει τα 5 μικρότερα αρχεία βάσει disk usage
+\end{enumerate}
+\end{answer}
+
+\begin{question}[Ερώτημα 3 - Χρονοπρογραμματισμός]
+Θεωρείστε τρεις διεργασίες P1, P2 και P3 με αντίστοιχες χρονικές στιγμές άφιξης 0 ms, 10 ms και 20 ms και αντίστοιχους χρόνους επεξεργασίας 30 ms, 15 ms και 30 ms.
+Οι τρεις διεργασίες χρονοπρογραμματίζονται σε ένα σύστημα μίας CPU χρησιμοποιώντας την πολιτική πρώτα-η-διεργασία-με-τον-μικρότερο-εναπομείναντα χρόνο (shortest-remaining-processing-time-first) με προεκχώρηση (preemptively).
+Ποια από τις παρακάτω επιλογές δείχνει τη σειρά με την οποία ολοκληρώνονται οι διαδικασίες, από την πρώτη έως την τελευταία;
+\begin{enumerate}[label=\alph*.]
+    \item P2, P1, P3
+    \item P3, P1, P2
+    \item P1, P3, P2
+    \item P1, P2, P3
+    \item P2, P3, P1
+    \item P3, P2, P1
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+    \textit{[Πηγή] Lecture 6 - Memory, σελ. 1-35 (Lecture6\_Memory.pdf)}
+
+    \textbf{Σωστό το a (P2, P1, P3)}
+
+    \textbf{Επεξήγηση SRPT (Shortest Remaining Processing Time):}
+    \begin{itemize}
+        \item \textbf{0ms:} P1 φτάνει ($C_1=30$). Εκτελείται P1.
+        \item \textbf{10ms:} P2 φτάνει ($C_2=15$).
+        \begin{itemize}
+            \item P1 απομένει: $30 - 10 = 20$.
+            \item P2 έχει 15.
+            \item $15 < 20 \Rightarrow$ \textbf{Preemption}. Η P2 παίρνει τη CPU.
+        \end{itemize}
+        \item \textbf{20ms:} P3 φτάνει ($C_3=30$).
+        \begin{itemize}
+            \item P2 έχει εκτελεστεί 10ms ($10 \to 20$), απομένουν $15 - 10 = 5$.
+            \item P1 απομένει: 20.
+            \item P3 απομένει: 30.
+            \item Ελάχιστο: P2(5). Η P2 συνεχίζει.
+        \end{itemize}
+        \item \textbf{25ms:} P2 τελειώνει ($15+10=25$).
+        \begin{itemize}
+            \item Απομένουν: P1(20), P3(30).
+            \item Ελάχιστο: P1(20). Η P1 συνεχίζει.
+        \end{itemize}
+        \item \textbf{45ms:} P1 τελειώνει ($20+25=45$).
+        \begin{itemize}
+            \item Απομένει: P3(30). Η P3 ξεκινά.
+        \end{itemize}
+        \item \textbf{75ms:} P3 τελειώνει ($30+45=75$).
+    \end{itemize}
+
+    \textbf{Σειρά:} P2, P1, P3.
+
+    \textbf{Γιατί όχι το (f) P3, P2, P1;}
+    Για να ξεκινούσε η σειρά με την P3, θα έπρεπε τη στιγμή που γίνεται διαθέσιμη (t=20) να έχει τον \textit{μικρότερο} απαιτούμενο χρόνο από όλες. Όμως ισχύει το αντίθετο:
+    \begin{itemize}
+        \item P2 remaining: 5ms
+        \item P1 remaining: 20ms
+        \item P3 remaining: 30ms
+    \end{itemize}
+    Αφού $30 > 20 > 5$, η P3 έχει τη χαμηλότερη προτεραιότητα και είναι αδύνατον να εκτελεστεί πριν τις άλλες δύο.
+\end{answer}
+
+\begin{question}[Ερώτημα 5 - Real-Time Scheduling]
+Σε ένα βιομηχανικό υπολογιστικό σύστημα, τέσσερα προγράμματα πρέπει να τρέχουν περιοδικά, μια φορά κάθε 40, 125, 200 και 300 msec, αντίστοιχα. Έστω ότι ο απαιτούμενος χρόνος εκτέλεσης είναι 15, 30, 50, και x msec στη CPU. Ποια είναι η μέγιστη διάρκεια εκτέλεσης του τέταρτου προγράμματος, που μπορεί να χωρέσει το σύστημα;
+Υποθέτουμε ότι δεν αναλώνεται χρόνος στις εναλλαγές των προγραμμάτων κι ότι τίποτε άλλο δεν τρέχει στο σύστημα αυτό.
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 6 - Memory, σελ. 26-31 (Lecture6\_Memory.pdf)}
+
+\textbf{Σωστό το 40.5}
+
+Για να είναι το σύστημα χρονοπρογραμματίσιμο (schedulable), η συνολική χρησιμότητα (utilization) της CPU πρέπει να είναι $\le 1$.
+
+\[ U = \sum \frac{C_i}{T_i} \le 1 \]
+
+Δεδομένα:
+\begin{itemize}
+    \item $P_1: T_1 = 40, C_1 = 15 \Rightarrow U_1 = \frac{15}{40} = 0.375$
+    \item $P_2: T_2 = 125, C_2 = 30 \Rightarrow U_2 = \frac{30}{125} = 0.24$
+    \item $P_3: T_3 = 200, C_3 = 50 \Rightarrow U_3 = \frac{50}{200} = 0.25$
+    \item $P_4: T_4 = 300, C_4 = x \Rightarrow U_4 = \frac{x}{300}$
+\end{itemize}
+
+Άθροισμα:
+\[ 0.375 + 0.24 + 0.25 + \frac{x}{300} \le 1 \]
+\[ 0.865 + \frac{x}{300} \le 1 \]
+\[ \frac{x}{300} \le 1 - 0.865 \]
+\[ \frac{x}{300} \le 0.135 \]
+\[ x \le 0.135 \times 300 \]
+\[ x \le 40.5 \]
+
+Άρα η μέγιστη διάρκεια είναι 40.5 msec.
+\end{answer}
+
+\begin{question}[Ερώτημα 6 - Signals σε UNIX]
+Επιλέξτε μία ή περισσότερες κλήσεις συστήματος (system call) που χρησιμοποιούνται για να σταλεί ένα σήμα (signal) σε σύστημα UNIX.
+\begin{enumerate}[label=\alph*.]
+    \item kill
+    \item sigsend
+    \item send
+    \item sig
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 3 - Process (Signals), σελ. 42-54 (Lecture3\_Process.pdf)}
+
+\textbf{kill} και \textbf{sigqueue}
+
+\begin{itemize}
+    \item \texttt{kill(1234, SIGKILL)} - Στέλνει σήμα σε διεργασία με PID
+    \item \texttt{sigqueue} - Για real-time signals με επιπλέον δεδομένα
+\end{itemize}
+
+Κοινά σήματα: SIGKILL, SIGTERM, SIGUSR1/2, SIGINT, SIGHUP
+
+\textbf{Σωστές οι δύο πρώτες επιλογές}
+\end{answer}
+
+\begin{question}[Ερώτημα 7 - Απαιτήσεις Αμοιβαίου Αποκλεισμού]
+Για να δημιουργηθεί μια καλή λύση για το πρόβλημα αμοιβαίου αποκλεισμού για ταυτόχρονες διεργασίες, ποια/ποιες από τις ακόλουθες προϋποθέσεις πρέπει να ισχύει/ισχύουν;
+\begin{enumerate}[label=\Roman*.]
+    \item Καμία διαδικασία δεν πρέπει να περιμένει για πάντα για να μπει στην κρίσιμη περιοχή της.
+    \item Καμία διεργασία που βρίσκεται εκτός της κρίσιμης περιοχής της δεν μπορεί να εμποδίσει άλλες διεργασίες να εισέλθουν στην κρίσιμη περιοχή τους.
+    \item Δεν πρέπει να υπάρχει καμία υπόθεση σχετικά με την ταχύτητα ή τον αριθμό των CPU.
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 5 - Mutex, σελ. 1-26 (Lecture5\_Mutex.pdf)}
+
+\begin{enumerate}
+    \item Καμία διεργασία δεν περιμένει για πάντα (no starvation) - \textbf{Αληθές}
+    \item Διεργασία εκτός κρίσιμης περιοχής δεν εμποδίζει άλλες - \textbf{Αληθές}
+    \item Δεν υπάρχουν παραδοχές για ταχύτητα/αριθμό CPUs - \textbf{Αληθές}
+\end{enumerate}
+
+\textbf{Σωστό το d}
+\end{answer}
+
+\begin{question}[Ερώτημα 8 - Κλήση Υπορουτίνας]
+Τι από τα παρακάτω συμβαίνει συνήθως όταν ξεκινά να εκτελείται μια υπορουτίνα σε ένα επεξεργαστή;
+\begin{enumerate}[label=\Roman*.]
+    \item Αλλάζει ο μετρητής προγράμματος.
+    \item Ο δείκτης στοίβας αλλάζει.
+    \item Η κρυφή μνήμη δεδομένων ακυρώνει τα περιεχόμενα για να αποφευχθούν προβλήματα με τα νέα τοπικά δεδομένα.
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 3 - Process, σελ. 1-22 (Lecture3\_Process.pdf)}
+
+\begin{itemize}
+    \item Program Counter: \textbf{Αλλάζει} (δείχνει την αρχή της υπορουτίνας)
+    \item Stack Pointer: \textbf{Αλλάζει} (αποθήκευση κατάστασης)
+    \item Cache invalidation: \textbf{Λάθος} (η cache δεν ακυρώνεται)
+\end{itemize}
+\end{answer}
+
+\begin{question}[Ερώτημα 9 - IPC Μηχανισμοί]
+Με ποιο τρόπο μπορούν να επικοινωνήσουν δύο διαδικασίες (processes);
+\begin{enumerate}[label=\alph*.]
+    \item Καταχωρητές (Registers)
+    \item Σωρός (Heap)
+    \item Υποδοχή (Socket)
+    \item Σήματα (Signals)
+    \item Κοινή Μνήμη (Shared Memory)
+    \item Μηνύματα (Message Queuing)
+    \item Σωλήνωση (Pipes)
+    \item Κρυφή μνήμη (Cache)
+    \item Στοίβα (Stack)
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 3 - Process (IPC), σελ. 32-54 (Lecture3\_Process.pdf)}
+
+\begin{itemize}
+    \item Αρχεία, Pipes (ανώνυμοι/ονομαστικοί)
+    \item Σήματα (Signals)
+    \item Κοινή μνήμη (Shared Memory)
+    \item Message Queues, Sockets
+    \item Σημαφόροι, Memory-Mapped Files
+\end{itemize}
+
+\textbf{Σωστά τα c, d, e, f, g}
+\end{answer}
+
+\begin{question}[Ερώτημα 10 - fork() και Shared Memory]
+Ποια από τα παρακάτω μοιράζονται μια πατρική και μια θυγατρική διεργασία όταν η δεύτερη έχει δημιουργηθεί από την πρώτη με την κλήση συστήματος fork().
+\begin{enumerate}[label=\alph*.]
+    \item Σωρός (Heap)
+    \item Κρυφή μνήμη (Cache)
+    \item Στοίβα (Stack)
+    \item Τμήματα κοινής μνήμης (Shared memory segments)
+    \item Καταχωρητές (Registers)
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 3 - Process, σελ. 32-47 (Lecture3\_Process.pdf)}
+
+\textbf{Τμήματα κοινής μνήμης (Shared memory segments)}
+
+\begin{itemize}
+    \item Heap: Αντιγράφεται (copy-on-write)
+    \item Stack: Αντιγράφεται
+    \item Registers: Αντιγράφονται
+    \item Shared Memory: \textbf{Μοιράζεται πραγματικά}
+\end{itemize}
+
+\textbf{Σωστό το d}
+\end{answer}
+
+\begin{question}[Ερώτημα 11 - Deadlock vs Starvation]
+Υποθέστε 2 διεργασίες, η bob() και η alice() αντίστοιχα, εκτελούνται ταυτόχρονα και ότι οι δύο σημαφόροι Q και R, που έχουν αρχικοποιηθεί με τιμή 1, μοιράζονται από τις δύο διεργασίες.
+
+\begin{lstlisting}[language=c]
+bob() {              alice() {
+  ...                  ...
+  semWait(Q);          semWait(Q);
+  ...                  ...
+  semWait(R);          semWait(R);
+  ...                  ...
+  semSignal(Q);        semSignal(Q);
+  ...                  ...
+  semWait(Q);          semSignal(R);
+  ...                  ...
+  semSignal(R);        semWait(Q);
+  ...                  ...
+  semSignal(Q);        semSignal(Q);
+}                    }
+\end{lstlisting}
+
+Γνωρίζοντας ότι η εκτέλεση κώδικα που αντιστοιχεί στο σύμβολο ... παίρνει απροσδιόριστο χρόνο, ποια από τις ακόλουθες προτάσεις είναι αληθής;
+\begin{enumerate}[label=\alph*.]
+    \item Οι διεργασίες οδηγούνται σε αδιέξοδο (deadlock) αλλά όχι σε στέρησης (starvation)
+    \item Οι διεργασίες δεν οδηγούνται σε αδιέξοδο (deadlock) αλλά σε στέρησης (starvation)
+    \item Οι διεργασίες οδηγούνται και σε αδιέξοδο (deadlock) και σε στέρησης (starvation)
+    \item Οι διεργασίες δεν οδηγούνται ούτε σε αδιέξοδο (deadlock) ούτε σε στέρησης (starvation)
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 5 - Mutex/Deadlock, σελ. 35-60 (Lecture5\_Mutex.pdf)}
+
+\begin{itemize}
+    \item \textbf{Deadlock}: Κυκλική αναμονή πόρων - πλήρες μπλοκάρισμα
+    \item \textbf{Starvation}: Αόριστη αναμονή λόγω συνεχούς απόδοσης πόρων σε άλλους
+\end{itemize}
+
+Για τις συναρτήσεις bob() και alice() με σημαφόρους Q και R: μπορούν να οδηγηθούν σε \textbf{deadlock}.
+
+\textbf{Σωστό το a}
+\end{answer}
+
+%% ═══════════════════════════════════════════════════════════════════
+\section{Ιανουάριος 2023}
+%% ═══════════════════════════════════════════════════════════════════
+
+\begin{question}[Ερώτημα 1 - Εικονική Μνήμη]
+Ποια είναι η κύρια χρήση της εικονικής μνήμης σε ένα υπολογιστικό σύστημα;
+\begin{enumerate}[label=\alph*.]
+    \item Επιτρέπει περισσότερα από ένα προγράμματα να εκτελούνται ταυτόχρονα.
+    \item Επιτρέπει μεγαλύτερη από τη φυσική μνήμη να ανατεθεί σε ένα ή περισσότερα προγράμματα ταυτόχρονα.
+    \item Επιτρέπει πολλαπλούς χρήστες να χρησιμοποιούν τον ίδιο υπολογιστή ταυτόχρονα.
+    \item Επιτρέπει περισσότερα από ένα προγράμματα να μοιράζονται το ίδιο αντίγραφο μιας βιβλιοθήκης υπορουτίνων ταυτόχρονα.
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+    \textit{[Πηγή] Lecture 7 - Virtual Memory}
+
+    \textbf{Σωστό το b}
+\end{answer}
+
+\begin{question}[Ερώτημα 2 - Χρονοπρογραμματισμός Προτεραιότητας]
+Πέντε διαδικασίες Process A έως E, φτάνουν σε ένα κέντρο υπολογιστών μια συγκεκριμένη χρονική στιγμή και περιλαμβάνουν απαιτούμενους χρόνους λειτουργίας, οι πληροφορίες αυτές εμφανίζονται στις αντίστοιχες στήλες στον παρακάτω πίνακα. Οι χρόνοι είναι σε λεπτά.
+Οι προτεραιότητες τους (που έχουν προκαθοριστεί εξωτερικά) είναι στη στήλη Προτεραιότητα αντίστοιχα, με την 5 να είναι η χαμηλότερη προτεραιότητα.
+Η χρονική στιγμή άφιξης δείχνει την χρονική στιγμή που φτάνει η διεργασία στο σύστημα. Η διεργασία μπορεί να εκτελεστεί από την επόμενη χρονική στιγμή.
+Μία μόνο διεργασία μπορεί να εκτελείται κάθε φορά (μονοτμηματική εκτέλεση). Να καθορίσετε τον χρόνο που θα κάνει για να τελειώσει η κάθε διεργασία για τον αλγόριθμο χρονοπρογραμματισμού: \textbf{Προτεραιότητας, με προεκχώρηση (preemptive)}.
+Αγνοήστε το χρόνο για την εναλλαγή διεργασιών.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Διεργασία} & \textbf{Άφιξη} & \textbf{Διάρκεια} & \textbf{Προτεραιότητα} \\ \hline
+A & 0 & 6 & 3 \\ \hline
+B & 4 & 1 & 5 \\ \hline
+C & 7 & 3 & 2 \\ \hline
+D & 9 & 4 & 1 \\ \hline
+E & 10 & 2 & 4 \\ \hline
+\end{tabular}
+\end{center}
+
+Ποιος είναι ο μέσος χρόνος αναμονής (στην ουρά) στο σύστημα;
+\end{question}
+
+\begin{answer}
+    \textbf{Υπολογισμός (1=Highest, 5=Lowest):}
+    \begin{itemize}
+        \item t=0: A (Prio 3) ξεκινά.
+        \item t=4: B (Prio 5) φτάνει. $3 > 5 \Rightarrow$ A συνεχίζει.
+        \item t=6: A τερματίζει. Ready: B. Exec B.
+        \item t=7: C (Prio 2) φτάνει. B τερματίζει (χρειαζόταν 1). Ready: C. Exec C.
+        \item t=9: D (Prio 1) φτάνει. C (Rem=1, Prio 2). $1 > 2 \Rightarrow$ Preempt C. Exec D.
+        \item t=10: E (Prio 4) φτάνει. D συνεχίζει.
+        \item t=13: D τερματίζει. Ready: C(Rem=1, Prio 2), E(Needs 2, Prio 4). $2 > 4 \Rightarrow$ Exec C.
+        \item t=14: C τερματίζει. Exec E.
+        \item t=16: E τερματίζει.
+    \end{itemize}
+
+    \textbf{Χρόνοι Αναμονής (Termination - Arrival - Duration):}
+    \begin{itemize}
+        \item A: $6 - 0 - 6 = 0$
+        \item B: $7 - 4 - 1 = 2$
+        \item C: $14 - 7 - 3 = 4$
+        \item D: $13 - 9 - 4 = 0$
+        \item E: $16 - 10 - 2 = 4$
+    \end{itemize}
+
+    \textbf{Μέσος Χρόνος Αναμονής:} $(0+2+4+0+4)/5 = 2.0$ λεπτά.
+\end{answer}
+
+\begin{question}[Ερώτημα 3 - Banker's Algorithm]
+Ποια είναι η κύρια χρήση του αλγορίθμου του τραπεζίτη (Banker's Algorithm);
+\begin{enumerate}[label=\alph*.]
+    \item Να προσδιορίσει βέλτιστες προτεραιότητες στις διαδικασίες που χρησιμοποιούν ένα υπολογιστικό σύστημα.
+    \item Να επαναφέρει (κάποιες) από τις διαδικασίες μετά από εγκλωβισμούς.
+    \item Να παρέχει τη δυνατότητα σε διαδικασίες να επικοινωνούν μεταξύ τους με μηνύματα που πάντα φτάνουν στον προορισμό τους ώστε να αποφεύγονται οι εγκλωβισμοί (deadlocks).
+    \item Να ανιχνεύσει εγκλωβισμούς (deadlocks).
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+    \textit{[Πηγή] Lecture 5 - Mutex/Deadlock}
+
+    \textbf{Σημείωση:} Ο αλγόριθμος του Τραπεζίτη είναι αλγόριθμος \textbf{Αποφυγής (Avoidance)} Αδιεξόδων.
+    Από τις δοσμένες επιλογές, καμία δεν περιγράφει ακριβώς την 'Αποφυγή', αλλά συχνά συγχέεται με την 'Ανίχνευση ασφαλούς κατάστασης'.
+    Εάν πρέπει να επιλεγεί μία, η \textbf{d} είναι η πιο κοντινή στην έννοια του ελέγχου για deadlocks, αν και τεχνικά λάθος (Detection vs Avoidance).
+\end{answer}
+
+\begin{question}[Ερώτημα 4 - Buddy System]
+Επιλέξτε όλες τις προτάσεις που είναι αληθείς σε σχέση με τη χρήση της τεχνικής ανάθεσης μνήμης συστήματος φίλων (Buddies system)
+\begin{enumerate}[label=\alph*.]
+    \item Η τεχνική απαιτεί τη χρήση αλγορίθμων ανασύστασης μνήμης (defragmentation).
+    \item Η τεχνική υποδιαιρεί τη μνήμη σε πολλά μικρά κομμάτια.
+    \item Η τεχνική αναθέτει το μικρότερο κομμάτι μνήμης που είναι διαθέσιμο.
+    \item Η τεχνική υποδιαιρεί τη μνήμη σε λίγα μικρά κομμάτια.
+    \item Η τεχνική είναι γρήγορη.
+    \item Η τεχνική είναι αργή.
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+    \textit{[Πηγή] Lecture 6 - Memory}
+
+    \textbf{Σωστές οι c, d, e}
+
+    \textbf{Αιτιολόγηση:}
+    \begin{itemize}
+        \item \textbf{e (Fast):} Είναι πολύ γρήγορο στη δέσμευση και αποδέσμευση (χρησιμοποιεί δενδρική δομή ή λίστες ανά μέγεθος και γρήγορους bitwise υπολογισμούς για την εύρεση του "buddy").
+        \item \textbf{c (Smallest available):} Λειτουργεί με λογική \textbf{Best-Fit} (προσαρμοσμένη σε δυνάμεις του 2), επιλέγοντας το μικρότερο διαθέσιμο κομμάτι που χωράει την αίτηση (αν δεν υπάρχει, σπάει ένα μεγαλύτερο).
+        \item \textbf{d (Few small pieces):} Λόγω της άμεσης \textbf{συγχώνευσης (coalescing)} των ελεύθερων φίλων (buddies), η μνήμη δεν κατακερματίζεται σε "πολλά μικρά" άχρηστα κομμάτια (όπως στο pure external fragmentation), αλλά διατηρείται σε όσο το δυνατόν μεγαλύτερα ενιαία μπλοκ.
+    \end{itemize}
+    (Το \textbf{a} είναι λάθος γιατί το coalescing γίνεται αυτόματα, δεν απαιτείται ξεχωριστό "stop-the-world" defragmentation/compaction process).
+\end{answer}
+
+\begin{question}[Ερώτημα 5 - Starvation]
+Ένας αλγόριθμος χρονοπρογραμματισμού δεν προκαλεί στέρηση (starvation-free) όταν εγγυάται ότι όλες οι διεργασίες θα ικανοποιηθούν από το σύστημα σε πεπερασμένο χρόνο. Ποιες από τις παρακάτω πολιτικές μπορούν να προκαλέσουν στέρηση;
+\begin{enumerate}[label=\alph*.]
+    \item Εκ περιτροπής (Round-robin)
+    \item Βάσει προτεραιότητας (Priority queuing)
+    \item Μικρότερης διάρκειας εκτέλεσης (Shortest job first)
+    \item Νεότερης διεργασίας (Youngest job first)
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+    \textbf{Σωστές οι b, c, d}
+    Το Round-robin είναι δίκαιο και starvation-free. Οι υπόλοιποι μπορούν να αφήσουν μια διεργασία να περιμένει επ' αόριστον αν έρχονται συνέχεια νέες με υψηλότερη προτεραιότητα/μικρότερη διάρκεια.
+\end{answer}
+
+\begin{question}[Ερώτημα 6 - fork() Hello]
+\begin{lstlisting}[language=c]
+int main{
+  fork();
+  fork();
+  fork(); printf("Hello World");
+
+  return;
+}
+\end{lstlisting}
+Πόσες φορές θα τυπωθεί;
+\end{question}
+
+\begin{answer}
+    \textbf{8 φορές}
+    ($2^3 = 8$ διεργασίες φτάνουν στην εντολή printf).
+\end{answer}
+
+\begin{question}[Ερώτημα 7 - IPC Methods]
+Με ποιο τρόπο μπορούν να επικοινωνήσουν δύο διαδικασίες (processes);
+\begin{enumerate}[label=\alph*.]
+    \item Στοίβα (Stack)
+    \item Σωρός (Heap)
+    \item Υποδοχή (Socket)
+    \item Μηνύματα (Message Queuing)
+    \item Σωλήνωση (Pipes)
+    \item Κρυφή μνήμη (Cache)
+    \item Καταχωρητές (Registers)
+    \item Σήματα (Signals)
+    \item Κοινή Μνήμη (Shared Memory)
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+    \textbf{Σωστές οι c, d, e, h, i}
+\end{answer}
+
+\begin{question}[Ερώτημα 8 - Fish Script]
+Έχετε όλες τις φωτογραφίες σας σε φάκελο με δομή \texttt{Photos/YYYY/MM/} όπου \texttt{YYYY} είναι το έτος και \texttt{MM} ο μήνας αριθμητικά. Γράψτε fish script να μετακινήσει όλες τις καλοκαιρινές φωτογραφίες με κατάληξη \texttt{.jpg} από το \texttt{Photos} στο φάκελο \texttt{MySummerPhotos} με την ίδια δομή ανά έτος αλλά χωρίς τους φακέλους μήνα (flat στο έτος). Ο φάκελος \texttt{Photos/} δεν περιέχει άλλους φακέλους ή αρχεία εκτός από τα παραπάνω.
+
+Επιλέξτε το νούμερο της σωστής απάντησης (από την εικόνα).
+\end{question}
+
+\begin{answer}
+    \textbf{Σωστή απάντηση: 3}
+
+\begin{lstlisting}[language=bash]
+for year in (ls Photos)
+    mkdir -p MySummerPhotos/$year
+    for month in {06,07,08}
+        mv Photos/$year/$month/*.jpg MySummerPhotos/$year/.
+    end
+end
+\end{lstlisting}
+\end{answer}
+
+\begin{question}[Ερώτημα 9 - Page Faults LRU]
+Δίνεται η παρακάτω ακολουθία με την οποία προσπελαύνονται σελίδες μνήμης (page reference string):
+5, 6, 6, 3, 5, 2, 1, 5, 4, 3, 6, 4.
+Πόσα σφάλματα σελίδας (page faults) θα συμβούν αν η μνήμη είναι χωρισμένη σε τέσσερα (4) πλαίσια σελίδων (frames) και η πολιτική εναλλαγής είναι η LRU (Least Recently Used); Υποθέστε ότι όλα τα πλαίσια σελίδων είναι αρχικά άδεια και κάθε σελίδα που προσπελαύνεται για πρώτη φορά προκαλεί σφάλμα σελίδας.
+\end{question}
+
+\begin{answer}
+    \textbf{Απάντηση: 8}
+    
+    \textbf{Ανάλυση:}
+    \begin{itemize}
+        \item 5 (Fault) $\rightarrow$ [5]
+        \item 6 (Fault) $\rightarrow$ [5, 6]
+        \item 6 (Hit) $\rightarrow$ [5, 6] (6 MRU)
+        \item 3 (Fault) $\rightarrow$ [5, 6, 3]
+        \item 5 (Hit) $\rightarrow$ [6, 3, 5] (5 MRU)
+        \item 2 (Fault) $\rightarrow$ [6, 3, 5, 2] (Full)
+        \item 1 (Fault) $\rightarrow$ Replace LRU (6) $\rightarrow$ [3, 5, 2, 1]
+        \item 5 (Hit) $\rightarrow$ [3, 2, 1, 5] (5 MRU)
+        \item 4 (Fault) $\rightarrow$ Replace LRU (3) $\rightarrow$ [2, 1, 5, 4]
+        \item 3 (Fault) $\rightarrow$ Replace LRU (2) $\rightarrow$ [1, 5, 4, 3]
+        \item 6 (Fault) $\rightarrow$ Replace LRU (1) $\rightarrow$ [5, 4, 3, 6]
+        \item 4 (Hit) $\rightarrow$ [5, 3, 6, 4] (4 MRU)
+    \end{itemize}
+    Σύνολο: 8 Faults.
+\end{answer}
+
+\begin{question}[Ερώτημα 10 - Θεωρία Σφαλμάτων Σελίδας]
+Θεωρείστε εικονική μνήμη όπου $M$ σελίδες μπορούν να είναι ταυτόχρονα αποθηκευμένες στην κύρια μνήμη. Έστω η εξής ακολουθία από αιτήματα $P_1, P_2, \dots, P_N, P_1, P_2, \dots, P_N$ με $N$ ο αριθμός των διακριτών αιτημάτων.
+Θεωρούμε ότι η ακολουθία των $N$ αιτημάτων έχει τυχαία σειρά, και αρχικά καμιά σελίδα δεν βρίσκεται στην κύρια μνήμη.
+
+1. Υποθέστε $N = 2M$ και ότι χρησιμοποιείται η πολιτική FIFO για την αντικατάσταση σελίδων. Αν η ακολουθία $P_1, \dots, P_N$ επαναλαμβάνεται πέντε φορές, τότε ο αριθμός των σφαλμάτων σελίδας είναι:
+
+2. Αν η ακολουθία των $N$ αιτημάτων επαναληφθεί πολλαπλές φορές, ποια/ποιες από τις παρακάτω προτάσεις είναι αληθείς;
+\begin{itemize}
+    \item Η πολιτική LIFO έχει τα λιγότερα δυνατά σφάλματα σελίδας
+    \item Οι πολιτικές LRU και FIFO επιφέρουν τον ίδιο αριθμό σφαλμάτων σελίδας
+    \item Τα λιγότερα σφάλματα σελίδας συμβαίνουν όταν $M \ge N$
+\end{itemize}
+\end{question}
+
+\begin{answer}
+    1. \textbf{10M (ή 5N)}
+    Εφόσον $N=2M$, στον πρώτο γύρο γεμίζουν τα $M$ frames και γίνονται $M$ αντικαταστάσεις (σύνολο $2M$ faults). Στους επόμενους γύρους, λόγω FIFO και πλήρους αντιστροφής φάσης (κάθε σελίδα που ζητείται έχει διωχθεί ακριβώς πριν $M$ βήματα), κάθε αίτηση προκαλεί fault.
+    
+    2. \textbf{Τα λιγότερα σφάλματα σελίδας συμβαίνουν όταν $M \ge N$}
+    (Προφανές, αν η μνήμη χωράει όλα τα δεδομένα, έχουμε μόνο τα αρχικά compulsory misses και μετά 0 faults).
+\end{answer}
+
+\begin{question}[Ερώτημα 11 - Διευθύνσεις Μνήμης]
+Αν το μέγεθος σελίδας (page size) είναι 1KB ποιοι είναι οι αριθμοί σελίδων (page numbers) και η μετατόπιση εντός της σελίδας (offset) για τις παρακάτω διευθύνσεις που δίνονται στο δεκαδικό σύστημα.
+a. 3085
+b. 42095
+
+Δώστε την απάντηση με την μορφή a.[xx, xx], b.[xx, xx]
+\end{question}
+
+\begin{answer}
+    \textbf{a. [3, 13]}
+    $3085 \div 1024 = 3$ (Page), υπόλοιπο $3085 - 3072 = 13$ (Offset).
+    
+    \textbf{b. [41, 111]}
+    $42095 \div 1024 = 41$ (Page), υπόλοιπο $42095 - (41 \times 1024) = 42095 - 41984 = 111$ (Offset).
+\end{answer}
+
+\begin{question}[Ερώτημα 12 - Real Time Scheduling]
+Σε ένα βιομηχανικό υπολογιστικό σύστημα, τέσσερα προγράμματα πρέπει να τρέχουν περιοδικά, μια φορά κάθε 40, 125, 200 και 300 msec, αντίστοιχα. Έστω ότι ο απαιτούμενος χρόνος εκτέλεσης είναι 15, 30, 50, και x msec στη CPU. Ποια είναι η μέγιστη διάρκεια εκτέλεσης του τέταρτου προγράμματος (x), που μπορεί να χωρέσει το σύστημα;
+Υποθέτουμε ότι δεν αναλώνεται χρόνος στις εναλλαγές των προγραμμάτων κι ότι τίποτε άλλο δεν τρέχει στο σύστημα αυτό.
+\end{question}
+
+\begin{answer}
+    \textbf{40.5} (msec)
+    
+    \textbf{Υπολογισμός:} Για να είναι το σύστημα χρονοπρογραμματίσιμο (feasible) πρέπει η συνολική χρησιμοποίηση της CPU να είναι $\le 1$.
+    $$U = \sum \frac{C_i}{T_i} \le 1$$
+    $$\frac{15}{40} + \frac{30}{125} + \frac{50}{200} + \frac{x}{300} \le 1$$
+    $$0.375 + 0.24 + 0.25 + \frac{x}{300} \le 1$$
+    $$0.865 + \frac{x}{300} \le 1$$
+    $$\frac{x}{300} \le 0.135$$
+    $$x \le 0.135 \times 300$$
+    $$x \le 40.5$$
+\end{answer}
+
+\begin{question}[Ερώτημα 13 - Εντολές Linux]
+Συμπληρώστε τις απαντήσεις:
+\begin{itemize}
+    \item Ποια εντολή χρησιμοποιείται για την μετονομασία ενός αρχείου;
+    \item Πώς εμφανίζετε όλες τις λεπτομέρειες για τα αρχεία στον υπάρχον φάκελο;
+    \item Πώς βλέπουμε λίστα από όλες τις διεργασίες που έχουμε ξεκινήσει;
+    \item Ποια εντολή εμφανίζει τον κατάλογο στον οποίο βρισκόμαστε;
+\end{itemize}
+\end{question}
+
+\begin{answer}
+    \begin{itemize}
+        \item \textbf{mv} (Move/Rename)
+        \item \textbf{ls -l} (Long format)
+        \item \textbf{ps} (Process Status) ή \textbf{jobs}
+        \item \textbf{pwd} (Print Working Directory)
+    \end{itemize}
+\end{answer}
+
+%% ═══════════════════════════════════════════════════════════════════
+\section{Σεπτέμβριος 2024}
+%% ═══════════════════════════════════════════════════════════════════
+
+\begin{question}[Ερώτηση 1 - Pointers \& Memory]
+Ποιες από τις παρακάτω συναρτήσεις χειρίζονται τη μνήμη σωστά και δεν θα αναγνωστεί ποτέ τιμή διαφορετική του 123 όταν ακολουθηθεί ο δείκτης που επιστρέφουν;
+
+\begin{lstlisting}[language=c]
+int * gP1 (void)
+{
+  int x = 123;
+  return (&x);
+}
+
+int * gP2 (void)
+{
+  int *px;
+  *px = 123;
+  return px;
+}
+
+int *gP3 (void)
+{
+  int *px;
+  px = (int *) malloc (sizeof(int));
+  *px = 123;
+  return px;
+}
+\end{lstlisting}
+
+Επιλέξτε τις συναρτήσεις που χειρίζονται σωστά τη μνήμη:
+\begin{enumerate}[label=\alph*.]
+    \item gP1
+    \item gP2
+    \item gP3
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+    \textit{[Πηγή] Lecture 6 - Memory (Stack/Heap)}
+    
+    \textbf{Σωστή απάντηση: c (gP3)}
+    
+    \textbf{Επεξήγηση:}
+    \begin{itemize}
+        \item \textbf{gP1:} Επιστρέφει δείκτη σε τοπική μεταβλητή (stack), η οποία καταστρέφεται με την επιστροφή της συνάρτησης (Dangling Pointer).
+        \item \textbf{gP2:} Γράφει σε μη αρχικοποιημένο δείκτη (Wild Pointer), προκαλώντας πιθανό Segmentation Fault.
+        \item \textbf{gP3:} Δεσμεύει δυναμικά μνήμη (heap) με `malloc`, η οποία παραμένει έγκυρη και μετά την επιστροφή.
+    \end{itemize}
+\end{answer}
+
+\begin{question}[Ερώτηση 2 - IPC Mechanisms]
+Με ποιο τρόπο μπορούν να επικοινωνήσουν δύο διαδικασίες (processes);
+
+\begin{enumerate}[label=\alph*.]
+    \item Καταχωρητές (Registers)
+    \item Σωρός (Heap)
+    \item Υποδοχή (Socket)
+    \item Σήματα (Signals)
+    \item Κοινή Μνήμη (Shared Memory)
+    \item Μηνύματα (Message Queuing)
+    \item Σωλήνωση (Pipes)
+    \item Κρυφή μνήμη (Cache)
+    \item Στοίβα (Stack)
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+    \textbf{Σωστές απαντήσεις: c, d, e, f, g}
+    
+    \begin{itemize}
+        \item \textbf{IPC Μηχανισμοί:} Socket, Signals, Shared Memory, Message Queuing, Pipes.
+        \item \textbf{ΟΧΙ IPC:} Registers (CPU local), Heap/Stack (Process local memory), Cache (Hardware managed).
+    \end{itemize}
+\end{answer}
+
+\begin{question}[Ερώτηση 3 - Scripting]
+Όλα τα αρχεία γραπτών των εξετάσεων βρίσκονται σε φάκελο με δομή \texttt{exams/YYYY/MM/*/results.md} όπου \texttt{*} αντιστοιχεί σε συντομογραφίες μαθημάτων όπως π.χ. \texttt{os}, \texttt{cs}, \texttt{pds}, \texttt{rtes} και άλλα, \texttt{YYYY} είναι το έτος με τιμές 1973 έως και 2022, και \texttt{MM} ο μήνας με τιμές 02, 06 και 09.
+Γράψτε script να μετακινήσει όλα τα αρχεία \texttt{results.md} για το μάθημα \texttt{os}, για όλα τα έτη και μόνο για τις εξετάσεις Φεβρουαρίου και Σεπτεμβρίου, σε νέο φάκελο \texttt{os/0209-os-exams/} χωρίς ιεραρχία φακέλων αλλά με όνομα \texttt{YYYY-MM-results.md}, το έτος και το μήνα από όπου προήλθε το κάθε αρχείο.
+Οι φάκελοι στην ιεραρχία \texttt{exams/} μπορεί να περιέχουν και άλλους υποφακέλους ή αρχεία.
+Να γίνει χρήση \texttt{for} loop (Fish/Bash style).
+\end{question}
+
+\begin{answer}
+    \textbf{Λύση (Fish Shell):}
+
+\begin{lstlisting}[language=bash]
+# Δημιουργία φακέλου
+mkdir -p os/0209-os-exams
+
+# Loop στα έτη
+for year_path in exams/*
+    set year (basename $year_path)
+    
+    # Loop στους μήνες (02 και 09)
+    for month in 02 09
+        set target_dir $year_path/$month
+        
+        # Έλεγχος αν υπάρχει ο φάκελος μήνα
+        if test -d $target_dir
+            # Αναζήτηση του os/results.md
+            set result_file $target_dir/os/results.md
+            
+            if test -f $result_file
+                mv $result_file os/0209-os-exams/$year-$month-results.md
+            end
+        end
+    end
+end
+\end{lstlisting}
+\end{answer}
+
+\begin{question}[Ερώτηση 4 - TLB Hit Rate]
+Ένα σύστημα κρατά τους πίνακες σελίδων των διεργασιών στην κύρια μνήμη. Ο χρόνος ανάγνωσης μιας εισόδου του πίνακα σελίδων είναι 40nsec. Για να μειωθεί η καθυστέρηση το σύστημα χρησιμοποιεί TLB στο οποίο η αναζήτηση διαρκεί 10nsec. Ποιο πρέπει να είναι το ποσοστό επιτυχίας (hit-rate) του TLB ώστε ο χρόνος ανάγνωσης να μειωθεί σε 22nsec;
+
+\begin{enumerate}[label=\alph*.]
+    \item 20
+    \item 70
+    \item 75
+    \item 85
+    \item Άλλο
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+    \textit{[Πηγή] Lecture 6/7 - Memory/Virtual Memory}
+    
+    \textbf{Σωστή απάντηση: b (70)}
+    
+    \textbf{Υπολογισμός:}
+    $EAT = h \cdot T_{hit} + (1-h) \cdot T_{miss} = 22$
+    \begin{itemize}
+        \item $T_{hit} = 10$ ns
+        \item $T_{miss} = 10 + 40 = 50$ ns
+    \end{itemize}
+    $$22 = 10h + 50(1-h) \Rightarrow 22 = 50 - 40h \Rightarrow 40h = 28 \Rightarrow h = 0.7 = 70\%$$
+\end{answer}
+
+\begin{question}[Ερώτηση 5 - fork() Hello]
+Δίνεται ο παρακάτω κώδικας. Πόσες φορές θα εκτυπωθεί Hello;
+
+\begin{lstlisting}[language=C]
+printf("Hello");
+fork();
+fork();
+printf("Hello");
+\end{lstlisting}
+\end{question}
+
+\begin{answer}
+    \textbf{5 φορές}
+    \begin{itemize}
+        \item 1 Hello πριν τα forks (από την αρχική διεργασία).
+        \item 2 forks $\rightarrow$ 4 διεργασίες.
+        \item 4 Hello μετά τα forks (1 από κάθε διεργασία).
+        \item Σύνολο: $1 + 4 = 5$.
+    \end{itemize}
+\end{answer}
+
+\begin{question}[Ερώτηση 6 - Git Commands]
+Ποιες είναι οι διαφορές μεταξύ git commit και git push;
+\end{question}
+
+\begin{answer}
+    \begin{itemize}
+        \item \textbf{git commit}: Αποθηκεύει τις αλλαγές τοπικά στο .git directory (checkpoint).
+        \item \textbf{git push}: Μεταφέρει τα τοπικά commits σε ένα απομακρυσμένο (remote) repository (upload).
+    \end{itemize}
+\end{answer}
+
+\begin{question}[Ερώτηση 7 - Shell Variables]
+Επιλέξτε τις σωστές προτάσεις για μια τοπική μεταβλητή κελύφους:
+\begin{enumerate}[label=\alph*.]
+    \item μία μεταβλητή κελύφους θα είναι διαθέσιμη και στα υπόλοιπα κελύφη μόνο αν γίνει εξαγωγή (export)
+    \item μία μεταβλητή που ορίζεται σε θυγατρικό κέλυφος είναι διαθέσιμη και στο γονικό
+    \item μία μεταβλητή σε ένα κέλυφος θα είναι διαθέσιμη και σε κάθε θυγατρικό
+    \item μία τοπική μεταβλητή δεν υπάρχει τρόπος ώστε να παραμείνει
+\end{enumerate}
+\end{question}
+
+\begin{answer}
+    \textbf{Σωστή Απάντηση: a}
+
+    \textbf{Ανάλυση:}
+    \begin{itemize}
+        \item \textbf{a) Σωστό:} Οι απλές τοπικές μεταβλητές δεν κληρονομούνται. Μόνο με την εντολή \texttt{export} μια μεταβλητή γίνεται περιβαλλοντική (environment variable) και αντιγράφεται στα θυγατρικά κελύφη.
+        \item \textbf{b) Λάθος:} Τα θυγατρικά κελύφη είναι ξεχωριστές διεργασίες. Μια θυγατρική διεργασία δεν μπορεί να τροποποιήσει το περιβάλλον της γονικής διεργασίας (μονόδρομη σχέση).
+        \item \textbf{c) Λάθος:} Μια τοπική (μη exported) μεταβλητή \underline{δεν} είναι ορατή στα θυγατρικά κελύφη. Πρέπει να γίνει export.
+        \item \textbf{d) Λάθος:} Μια τοπική μεταβλητή "παραμένει" στη μνήμη για όσο ζει η διεργασία του κελύφους. Επίσης, μπορεί να γίνει μόνιμη αν γραφτεί σε αρχείο ρυθμίσεων (π.χ. \texttt{.bashrc}).
+    \end{itemize}
+\end{answer}
+
+\begin{question}[Ερώτηση 8 - Permissions]
+Να γράψετε ένα παράδειγμα με permissions ugo+rwx και να εξηγήσετε πώς λειτουργεί.
+\end{question}
+
+\begin{answer}
+    \texttt{chmod ugo+rwx filename} (ή \texttt{chmod 777 filename})
+    \begin{itemize}
+        \item \textbf{u,g,o}: User, Group, Others
+        \item \textbf{+rwx}: Προσθέτει δικαιώματα ανάγνωσης (r), εγγραφής (w) και εκτέλεσης (x).
+    \end{itemize}
+    Δίνει πλήρη πρόσβαση σε όλους τους χρήστες.
+\end{answer}
+
+\begin{question}[Ερώτηση 9 - Disk Access Time]
+Αν ο χρόνος πρόσβασης στον δίσκο είναι 10ms και ο χρόνος ανάγνωσης της μνήμης είναι 100ns, για ποσοστό αστοχίας 1\% να βρείτε τον μέσο χρόνο πρόσβασης στον δίσκο σε μs.
+\end{question}
+
+\begin{answer}
+    \textbf{Απάντηση: ~100 μs}
+
+    Δεδομένα:
+    \begin{itemize}
+        \item $T_{mem} = 100$ns
+        \item $T_{disk} = 10$ms $= 10,000,000$ns
+        \item Ποσοστό αστοχίας $p = 1\% = 0.01$
+    \end{itemize}
+
+    Υπολογισμός Effective Access Time:
+    $$T_{eff} = (1-p)T_{mem} + pT_{disk}$$
+    $$T_{eff} = 0.99 \times 100\text{ns} + 0.01 \times 10,000,000\text{ns}$$
+    $$T_{eff} = 99\text{ns} + 100,000\text{ns} = 100,099\text{ns} \approx 100\mu\text{s}$$
+\end{answer}
+\section{Φεβρουάριος 2025}
+%% ═══════════════════════════════════════════════════════════════════
+
+\begin{question}[Ερώτηση 1 - Αλγόριθμοι Αντικατάστασης Σελίδων]
+Ποιες από τις παρακάτω προτάσεις είναι σωστές σχετικά με τους αλγορίθμους αντικατάστασης σελίδων στη διαχείριση μνήμης;
+
+\begin{itemize}
+    \item[a.] Ο αλγόριθμος Optimal (OPT) επιλέγει να αντικαταστήσει τη σελίδα που δεν θα χρειαστεί για το μεγαλύτερο διάστημα στο μέλλον.
+    \item[b.] Ο αλγόριθμος Least Recently Used (LRU) αντικαθιστά τη σελίδα που δεν έχει χρησιμοποιηθεί για το μεγαλύτερο χρονικό διάστημα.
+    \item[c.] Ο αλγόριθμος Optimal (OPT) είναι ο πιο πρακτικός για χρήση στα σύγχρονα λειτουργικά συστήματα.
+    \item[d.] Οι αλγόριθμοι αντικατάστασης σελίδων εφαρμόζονται μόνο στη φυσική μνήμη RAM και όχι σε δομές όπως οι cache ή ο δίσκος.
+    \item[e.] Ο αλγόριθμος Least Frequently Used (LFU) αντικαθιστά τη σελίδα με τις λιγότερες αναφορές, κάτι που μπορεί να μην είναι πάντα αποδοτικό λόγω αλλαγών στα πρότυπα πρόσβασης.
+    \item[f.] Ο αλγόριθμος Clock (ή Second-Chance) χρησιμοποιεί ένα επιπλέον bit για να αποφασίσει αν μια σελίδα έχει πρόσφατα χρησιμοποιηθεί, αποφεύγοντας την άμεση αντικατάστασή της.
+    \item[g.] Ο αλγόριθμος LRU λειτουργεί πάντα καλύτερα από τον FIFO, ανεξάρτητα από τα δεδομένα που προσπελαύνονται.
+    \item[h.] Η χρήση περισσότερων πλαισίων μνήμης σε έναν υπολογιστή εξαλείφει πάντα τα σφάλματα σελίδας, ανεξάρτητα από τον αλγόριθμο αντικατάστασης.
+    \item[i.] Ο FIFO είναι πάντα καλύτερος από τον LRU, καθώς δεν απαιτεί επιπλέον δεδομένα για την παρακολούθηση της χρήσης των σελίδων.
+    \item[j.] Ο αλγόριθμος First-In, First-Out (FIFO) μπορεί να εμφανίσει την Anomaly του Belady, όπου η αύξηση των πλαισίων σελίδων οδηγεί σε περισσότερα σφάλματα σελίδας.
+\end{itemize}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 7 - Virtual Memory}
+
+\textbf{Σωστές απαντήσεις: a, b, e, f, j}
+
+\begin{itemize}
+    \item \textbf{a. Σωστό:} Είναι ο ορισμός του Optimal.
+    \item \textbf{b. Σωστό:} Είναι ο ορισμός του LRU.
+    \item \textbf{c. Λάθος:} O Optimal δεν είναι υλοποιήσιμος (unrealizable) γιατί απαιτεί γνώση του μέλλοντος.
+    \item \textbf{d. Λάθος:} Οι αρχές χρησιμοποιούνται και σε cache επεξεργαστή, disk buffers, web caches κλπ.
+    \item \textbf{e. Σωστό:} Το LFU έχει πρόβλημα όταν σελίδες χρησιμοποιήθηκαν πολύ παλιά και έχουν μεγάλο counter αλλά δεν χρειάζονται πια.
+    \item \textbf{f. Σωστό:} Ο αλγόριθμος Clock χρησιμοποιεί το reference bit (second chance).
+    \item \textbf{g. Λάθος:} Όχι πάντα, αν και συνήθως ναι. Υπάρχουν περιπτώσεις που FIFO = LRU.
+    \item \textbf{h. Λάθος:} Η αύξηση πλαισίων μειώνει τα page faults αλλά δεν τα εξαλείφει (πάντα θα υπάρχουν τα compulsory misses).
+    \item \textbf{i. Λάθος:} O FIFO είναι πιο απλός αλλά συνήθως χειρότερος σε απόδοση από τον LRU.
+    \item \textbf{j. Σωστό:} Το φαινόμενο Belady εμφανίζεται στον FIFO.
+\end{itemize}
+\end{answer}
+
+\begin{question}[Ερώτηση 2 - Αδιέξοδα (Deadlocks)]
+Ποιες από τις παρακάτω προτάσεις είναι σωστές σχετικά με τα αδιέξοδα (deadlocks) σε συστήματα πολλαπλών διεργασιών ή νημάτων;
+
+\begin{itemize}
+    \item[a.] Ένα αδιέξοδο συμβαίνει όταν ένα σύνολο διεργασιών περιμένει αμοιβαία αποκλεισμένους πόρους που δεν απελευθερώνονται ποτέ.
+    \item[b.] Όλα τα αδιέξοδα μπορούν να λυθούν απλά επανεκκινώντας το λειτουργικό σύστημα.
+    \item[c.] Η ανίχνευση αδιεξόδων απαιτεί την κατασκευή και ανάλυση ενός γράφου κατανομής πόρων.
+    \item[d.] Η χρήση περισσότερων πόρων πάντα εξαλείφει την πιθανότητα εμφάνισης αδιεξόδων.
+    \item[e.] Αν δεν υπάρχουν αδιέξοδα σε ένα σύστημα, σημαίνει ότι δεν υπάρχει ανάγκη για συγχρονισμό μεταξύ διεργασιών.
+    \item[f.] Για να συμβεί αδιέξοδο, πρέπει να ικανοποιούνται και οι τέσσερις συνθήκες: αμοιβαίος αποκλεισμός, κατοχή \& αναμονή, μη προεκχώρηση και κυκλική αναμονή.
+    \item[g.] Η πρόληψη αδιεξόδου μπορεί να γίνει αποφεύγοντας την κυκλική αναμονή, για παράδειγμα, επιβάλλοντας αυστηρή σειρά απόκτησης πόρων.
+    \item[h.] Τα αδιέξοδα μπορούν να λυθούν πάντα με χρήση χρονοδρομολόγησης (scheduling) και χωρίς επιπλέον μηχανισμούς.
+    \item[i.] Ένα σύστημα πραγματικού χρόνου (real-time system) δεν μπορεί να υποστεί αδιέξοδο, καθώς λειτουργεί με προτεραιότητες.
+    \item[j.] Η αποφυγή αδιεξόδου μπορεί να επιτευχθεί με αλγόριθμους όπως ο αλγόριθμος του τραπεζίτη (Banker's Algorithm).
+\end{itemize}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 5 - Deadlocks}
+
+\textbf{Σωστές απαντήσεις: a, c, f, g, j}
+
+\begin{itemize}
+    \item \textbf{a. Σωστό:} Ορισμός του deadlock.
+    \item \textbf{b. Λάθος:} Το reboot σταματάει το deadlock αλλά δεν είναι "λύση" (χάνονται δεδομένα).
+    \item \textbf{c. Σωστό:} Resource Allocation Graph (RAG) χρησιμοποιείται για ανίχνευση.
+    \item \textbf{d. Λάθος:} Απλά μειώνει την πιθανότητα ή καθυστερεί το αδιέξοδο.
+    \item \textbf{e. Λάθος:} Ο συγχρονισμός χρειάζεται και για race conditions.
+    \item \textbf{f. Σωστό:} Οι 4 συνθήκες Coffman.
+    \item \textbf{g. Σωστό:} Resource Ordering (Havender's Algorithm).
+    \item \textbf{h. Λάθος:} Ο scheduler δεν μπορεί πάντα να λύσει το deadlock αν έχει ήδη συμβεί.
+    \item \textbf{i. Λάθος:} Μπορεί να συμβεί (π.χ. Priority Inversion που οδηγεί σε deadlock).
+    \item \textbf{j. Σωστό:} O Banker's Algorithm είναι αλγόριθμος αποφυγής (avoidance).
+\end{itemize}
+\end{answer}
+
+\begin{question}[Ερώτηση 3 - Bash Scripting]
+Έχετε ένα φάκελο \texttt{videos} που περιέχει αρχεία βίντεο .mp4. Κάθε αρχείο έχει όνομα με το μοτίβο \texttt{platform\_date\_id.mp4}, π.χ. \texttt{tiktok\_17022025\_5.mp4}, όπου \texttt{platform} είναι μία από τις πλατφόρμες \texttt{tiktok}, \texttt{instagram} ή \texttt{snapchat}.
+
+Γράψτε ένα απλό bash script που θα μετακινεί κάθε αρχείο στον αντίστοιχο φάκελο βάσει της πλατφόρμας του. Δηλαδή:
+\begin{itemize}
+    \item Τα αρχεία που ξεκινούν με \texttt{tiktok\_} θα μετακινηθούν στο φάκελο \texttt{videos/tiktok}
+    \item Τα αρχεία που ξεκινούν με \texttt{instagram\_} θα μετακινηθούν στο φάκελο \texttt{videos/instagram}
+    \item Τα αρχεία που ξεκινούν με \texttt{snapchat\_} θα μετακινηθούν στο φάκελο \texttt{videos/snapchat}
+\end{itemize}
+Το script πρέπει να δημιουργεί τους υποφακέλους αν δεν υπάρχουν ήδη.
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Εργαστήριο Shell Scripting}
+
+\begin{lstlisting}[language=bash]
+#!/bin/bash
+
+# Μετάβαση στο φάκελο videos (προαιρετικό, αν το script τρέχει απ' έξω)
+# cd videos || exit 1
+
+# Δημιουργία φακέλων (το -p δεν βγάζει error αν υπάρχουν ήδη)
+mkdir -p videos/tiktok videos/instagram videos/snapchat
+
+# Μετακίνηση αρχείων
+# Χρησιμοποιούμε το videos/ στην αρχή για να δείξουμε το path
+mv videos/tiktok_*.mp4 videos/tiktok/ 2>/dev/null
+mv videos/instagram_*.mp4 videos/instagram/ 2>/dev/null
+mv videos/snapchat_*.mp4 videos/snapchat/ 2>/dev/null
+
+echo "Η ταξινόμηση ολοκληρώθηκε!"
+\end{lstlisting}
+
+\textbf{Εναλλακτική λύση με loop (πιο γενική):}
+\begin{lstlisting}[language=bash]
+#!/bin/bash
+cd videos || exit 1
+
+for file in *.mp4; do
+    # Έλεγχος αν υπάρχει το αρχείο (για την περίπτωση που δεν βρεθεί κανένα)
+    [ -e "$file" ] || continue
+    
+    # Εξαγωγή της πλατφόρμας (το κομμάτι πριν το πρώτο underscore)
+    platform=$(echo "$file" | cut -d'_' -f1)
+    
+    # Αν η πλατφόρμα είναι μία από τις ζητούμενες
+    if [[ "$platform" == "tiktok" || "$platform" == "instagram" || "$platform" == "snapchat" ]]; then
+        mkdir -p "$platform"
+        mv "$file" "$platform/"
+    fi
+done
+\end{lstlisting}
+\end{answer}
+
+\begin{question}[Ερώτηση 4 - Bash Variables \& Processes]
+Ποιες από τις παρακάτω προτάσεις σχετικά με μεταβλητές και διεργασίες σε bash είναι σωστές;
+
+\begin{itemize}
+    \item[a.] Η ανάθεση τιμής σε μεταβλητή στο bash απαιτεί χρήση τεσσάρων κενών χαρακτήρων μεταξύ του ονόματος, του τελεστή = και της τιμής.
+    \item[b.] Οι μεταβλητές στο bash είναι αποκλειστικά τύπου float και δεν μπορούν να περιέχουν int.
+    \item[c.] Για να αναφερθούμε στη τιμή μιας μεταβλητής στη bash, πρέπει να χρησιμοποιήσουμε το σύμβολο \$ πριν από το όνομα.
+    \item[d.] Οι μεταβλητές στο bash είναι αποκλειστικά τύπου string και δεν μπορούν να περιέχουν αριθμούς.
+    \item[e.] Η μεταβλητή στο bash μπορεί να αρχικοποιηθεί μόνο με σταθερές τιμές, και όχι με την έξοδο εντολών.
+    \item[f.] Η εντολή \$\$ επιστρέφει τον αριθμό της διεργασίας (PID) του τρέχοντος shell.
+    \item[g.] Μπορούμε να αναθέσουμε την έξοδο μιας εντολής σε μια μεταβλητή χρησιμοποιώντας τη σύνταξη \$(command).
+    \item[h.] Η χρήση του export σε μια μεταβλητή την καθιστά διαθέσιμη σε υποδιεργασίες (child processes).
+    \item[i.] Ο τελεστής \& στο τέλος μιας εντολής εκτελεί την εντολή στο παρασκήνιο (background), δημιουργώντας μια νέα διεργασία.
+\end{itemize}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Εργαστήριο Shell Scripting}
+
+\textbf{Σωστές απαντήσεις: c, f, g, h, i}
+
+\begin{itemize}
+    \item \textbf{a. Λάθος:} Η bash δεν αφήνει κενά γύρω από το \texttt{=}. Σωστό: \texttt{var=value}.
+    \item \textbf{b. Λάθος:} Δεν υπάρχουν τύποι float εγγενώς.
+    \item \textbf{c. Σωστό:} \texttt{\$VAR} για ανάγνωση.
+    \item \textbf{d. Λάθος:} Θεωρητικά όλα είναι string, αλλά μπορούν να περιέχουν αριθμητικά ψηφία και να χρησιμοποιηθούν σε int πράξεις. Το "δεν μπορούν να περιέχουν αριθμούς" είναι λάθος.
+    \item \textbf{e. Λάθος:} Μπορούμε με \texttt{var=\$(cmd)}.
+    \item \textbf{f. Σωστό:} \texttt{echo \$\$} δίνει το PID.
+    \item \textbf{g. Σωστό:} Command substitution.
+    \item \textbf{h. Σωστό:} Έτσι περνάνε οι μεταβλητές στα παιδιά.
+    \item \textbf{i. Σωστό:} Background execution.
+\end{itemize}
+\end{answer}
+
+\begin{question}[Ερώτηση 5 - Συγχρονισμός (Semaphores - Monitors - Signals)]
+Ποιες από τις παρακάτω προτάσεις είναι σωστές σχετικά με σημαφόρους, μόνιτορ, μεταβλητές συνθήκης (condition variables) και σήματα (signals);
+
+\begin{itemize}
+    \item[a.] Η λειτουργία \texttt{signal()} ξυπνάει τουλάχιστον ένα νήμα που περιμένει σε μια μεταβλητή συνθήκης.
+    \item[b.] Ένα νήμα που καλεί \texttt{wait()} πρέπει πάντα να περιμένει για κάποιο χρονικό διάστημα πριν συνεχίσει.
+    \item[c.] Τα σήματα σε συστήματα τύπου Unix επιτρέπουν τον ασύγχρονο χειρισμό συμβάντων και μπορούν να χρησιμοποιηθούν για διαχείριση διεργασιών.
+    \item[d.] Οι σημαφόροι μπορούν να χρησιμοποιηθούν για την υλοποίηση αμοιβαίου αποκλεισμού (mutual exclusion) και συγχρονισμού μεταξύ διεργασιών ή νημάτων.
+    \item[e.] Οι μεταβλητές συνθήκης χρησιμοποιούνται μέσα σε μόνιτορ για να επιτρέψουν σε ένα νήμα να περιμένει μια συγκεκριμένη κατάσταση πριν συνεχίσει.
+    \item[f.] Τα μόνιτορ δεν χρησιμοποιούν κλειδιά (locks), καθώς διαχειρίζονται αυτόματα τον συγχρονισμό των νημάτων.
+    \item[g.] Οι σημαφόροι είναι πάντα πιο αποτελεσματικοί από τις μεταβλητές συνθήκης και τα μόνιτορ σε όλα τα συστήματα.
+    \item[h.] Τα μόνιτορ είναι υψηλού επιπέδου μηχανισμοί συγχρονισμού που συνδυάζουν μεταβλητές συνθήκης και αμοιβαίο αποκλεισμό.
+    \item[i.] Μια μεταβλητή συνθήκης μπορεί να χρησιμοποιηθεί μόνη της, χωρίς αμοιβαίο αποκλεισμό (mutex), για συγχρονισμό νημάτων.
+    \item[j.] Τα σήματα σε Unix είναι ένας μηχανισμός συγχρονισμού που επιτρέπει αποκλειστικά και μόνο την αμοιβαία αποκλειστική πρόσβαση σε πόρους.
+\end{itemize}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Lecture 4 - Synchronization}
+
+\textbf{Σωστές απαντήσεις: a, c, d, e, h}
+
+\begin{itemize}
+    \item \textbf{a. Σωστό:} Ξυπνάει ένα (ή όλα με broadcast) νήματα που περιμένουν.
+    \item \textbf{b. Λάθος:} Αν η συνθήκη ισχύει ή ο σημαφόρος είναι ανοιχτός, δεν περιμένει.
+    \item \textbf{c. Σωστό:} Τα signals (π.χ. SIGINT, SIGKILL) είναι για async events.
+    \item \textbf{d. Σωστό:} Κλασική χρήση σεμαφόρων (mutex usage \& synchronization usage).
+    \item \textbf{e. Σωστό:} Ρόλος των Condition Variables στα Monitors.
+    \item \textbf{f. Λάθος:} Τα μόνιτορ εσωτερικά χρησιμοποιούν locks, ή εννοιολογικά "έχουν" lock. Η διατύπωση "δεν χρησιμοποιούν" είναι παραπλανητική.
+    \item \textbf{g. Λάθος:} Δεν ισχύει το "πάντα".
+    \item \textbf{h. Σωστό:} Ορισμός του Monitor.
+    \item \textbf{i. Λάθος:} Πάντα χρειάζεται mutex για να προστατεύσει τον έλεγχο της συνθήκης (predicate), αλλιώς υπάρχει lost wakeup problem.
+    \item \textbf{j. Λάθος:} Τα σήματα δεν είναι πρωτίστως για αμοιβαίο αποκλεισμό πόρων, αλλά για ειδοποιήσεις.
+\end{itemize}
+\end{answer}
+
+\begin{question}[Ερώτηση 6 - Git]
+Ποιες από τις παρακάτω προτάσεις σχετικά με τη βασική λειτουργικότητα του \texttt{git} είναι σωστές;
+
+\begin{itemize}
+    \item[a.] Η εντολή \texttt{git status} εμφανίζει την κατάσταση του working directory και του staging area.
+    \item[b.] Η εντολή \texttt{git clone} δημιουργεί ένα τοπικό αντίγραφο ενός απομακρυσμένου repository.
+    \item[c.] Η εντολή \texttt{git log} τυπώνει το αρχείο των προηγούμενων commit.
+    \item[d.] Η εντολή \texttt{git commit} καταγράφει τις αλλαγές από το staging area στο τοπικό repository.
+    \item[e.] Η εντολή \texttt{git log} συμπεριλαμβάνει το login id και password για να μη χρειάζονται σε μελλοντικές εντολές.
+    \item[f.] Η εντολή \texttt{git pull} επαναφέρει το repository σε μια προηγούμενη κατάσταση, αποκαθιστώντας το απομακρυσμένο περιεχόμενο.
+    \item[g.] Η εντολή \texttt{git push} αποστέλλει τις τοπικές αλλαγές στο staging area.
+    \item[h.] Η εντολή \texttt{git merge} διαγράφει αυτόματα το branch μετά τη συγχώνευση.
+    \item[i.] Η εντολή \texttt{git push} αποστέλλει τις τοπικές αλλαγές στο απομακρυσμένο repository.
+    \item[j.] Η εντολή \texttt{git commit} επιβεβαιώνει ότι οι επερχόμενες αλλαγές από το απομακρυσμένο repository θα γίνουν αποδεκτές (merge).
+\end{itemize}
+\end{question}
+
+\begin{answer}
+\textit{[Πηγή] Εργαστήριο Git}
+
+\textbf{Σωστές απαντήσεις: a, b, c, d, i}
+
+\begin{itemize}
+    \item \textbf{a. Σωστό:} Δείχνει ποιες αλλαγές είναι staged, ποιες modified κλπ.
+    \item \textbf{b. Σωστό:} Λειτουργία του clone.
+    \item \textbf{c. Σωστό:} Δείχνει το ιστορικό.
+    \item \textbf{d. Σωστό:} Λειτουργία του commit.
+    \item \textbf{e. Λάθος:} Ποτέ δεν αποθηκεύει κωδικούς το log.
+    \item \textbf{f. Λάθος:} Το pull φέρνει αλλαγές (fetch + merge), δεν επαναφέρει (reset/revert).
+    \item \textbf{g. Λάθος:} Το push στέλνει commits στο remote, όχι από staging.
+    \item \textbf{h. Λάθος:} Δεν διαγράφει αυτόματα το branch.
+    \item \textbf{i. Σωστό:} Λειτουργία του push.
+    \item \textbf{j. Λάθος:} Το commit αφορά τοπικές αλλαγές, όχι εισερχόμενες από remote.
+\end{itemize}
+\end{answer}
+\end{document}
